@@ -1,0 +1,729 @@
+{
+  "created_utc": "2026-12-27T04:24:07.578594+00:00",
+  "source_commits": {
+    "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+    "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+  },
+  "toolchain": {
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+  },
+  "policy_sha256": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+  "home_difference_from_export_deg": [
+    0.0,
+    -0.015267180342271001,
+    0.0015794812455654486,
+    -1.7135210933451572,
+    -2.0015801060830665,
+    0.003771971969139542,
+    0.003771971969139542,
+    0.0,
+    0.0,
+    0.0,
+    0.015267180342271001,
+    -0.0015794812455654486,
+    1.7135210933451572,
+    2.0015801060830665
+  ],
+  "mass_kg": 0.7908999999999999,
+  "actuated_joints": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "passive_backlash_joints": 14,
+  "limitations": [
+    "CPU BAM rehearsal, not a reproduction of the full mjlab training environment",
+    "Ideal body gravity and gyro; no IMU noise, filtering, or observation latency",
+    "Fixed nominal dynamics; no domain randomization or automatic get-up",
+    "Walking model has foot contacts only and no independent mouth joint",
+    "No physical robot, ROS, navigation, or obstacle avoidance validation"
+  ],
+  "trial_count": 25,
+  "upright_count": 25,
+  "tracking_pass_count": 20,
+  "trials": [
+    {
+      "condition": "nominal",
+      "scenario": "stand",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.01342696413702254,
+        -0.0022518904603844162,
+        0.1364229758121607
+      ],
+      "max_tilt_deg": 4.899452329998736,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "position_drift_under_5cm": true,
+          "final_rms_speed_under_2cm_s": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": -0.01370084110488693,
+        "active_yaw_deg": -2.1248727779688883,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.007187035577890859,
+        "max_displacement_after_stop_m": 0.015079648685602066
+      },
+      "trace_file": "nominal-stand.json"
+    },
+    {
+      "condition": "nominal",
+      "scenario": "walk",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.5980170442341952,
+        -0.061089214460793066,
+        0.14292989669660044
+      ],
+      "max_tilt_deg": 4.899452329998736,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.6118614264779676,
+        "active_yaw_deg": -1.8453186691793773,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.12824959798436456,
+        "max_displacement_after_stop_m": null
+      },
+      "trace_file": "nominal-walk.json"
+    },
+    {
+      "condition": "nominal",
+      "scenario": "stop",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.3389359804798834,
+        -0.0462312018152044,
+        0.1377075793684395
+      ],
+      "max_tilt_deg": 4.899452329998736,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.34438293056426483,
+        "active_yaw_deg": 2.8088518796557302,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.003463623415269526,
+        "max_displacement_after_stop_m": 0.010727294318431295
+      },
+      "trace_file": "nominal-stop.json"
+    },
+    {
+      "condition": "nominal",
+      "scenario": "turn",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.01326294812904624,
+        0.007333853475343255,
+        0.13840934684341744
+      ],
+      "max_tilt_deg": 4.899452329998736,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "yaw_error_under_50pct": false,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": false,
+        "active_forward_displacement_m": -0.001937054913648064,
+        "active_yaw_deg": 8.487079856186128,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.008219337539986507,
+        "max_displacement_after_stop_m": 0.012317154331435978
+      },
+      "trace_file": "nominal-turn.json"
+    },
+    {
+      "condition": "nominal",
+      "scenario": "arc",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.302597711103662,
+        0.10404654234687351,
+        0.1368686168296943
+      ],
+      "max_tilt_deg": 4.899452329998736,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "yaw_error_under_50pct": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.31517267157696255,
+        "active_yaw_deg": 49.43337534105732,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.008175865559280888,
+        "max_displacement_after_stop_m": 0.014855552385445493
+      },
+      "trace_file": "nominal-arc.json"
+    },
+    {
+      "condition": "no_delay",
+      "scenario": "stand",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.016812641754324998,
+        -0.0011198787166869536,
+        0.1365359984719348
+      ],
+      "max_tilt_deg": 4.299924619536564,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "position_drift_under_5cm": true,
+          "final_rms_speed_under_2cm_s": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": -0.016960750060070164,
+        "active_yaw_deg": -1.866145589771763,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.008055245878057138,
+        "max_displacement_after_stop_m": 0.01746431629264564
+      },
+      "trace_file": "no_delay-stand.json"
+    },
+    {
+      "condition": "no_delay",
+      "scenario": "walk",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.6247189171788456,
+        -0.11212229777928608,
+        0.14194302606415887
+      ],
+      "max_tilt_deg": 4.299924619536564,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.6394473576674555,
+        "active_yaw_deg": -15.559593052357307,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.13477573843042392,
+        "max_displacement_after_stop_m": null
+      },
+      "trace_file": "no_delay-walk.json"
+    },
+    {
+      "condition": "no_delay",
+      "scenario": "stop",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.3527363276194618,
+        -0.01698483575128991,
+        0.13760462365576728
+      ],
+      "max_tilt_deg": 4.299924619536564,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.35976358283714727,
+        "active_yaw_deg": -3.929703548393196,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.0028742211619501397,
+        "max_displacement_after_stop_m": 0.01208787838195101
+      },
+      "trace_file": "no_delay-stop.json"
+    },
+    {
+      "condition": "no_delay",
+      "scenario": "turn",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.01606752763400123,
+        0.009873978925884666,
+        0.14212834052024131
+      ],
+      "max_tilt_deg": 5.079756484890524,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "yaw_error_under_50pct": false,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": false,
+        "active_forward_displacement_m": -0.0007945681012276086,
+        "active_yaw_deg": 7.790570975367487,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.0011266003572511997,
+        "max_displacement_after_stop_m": 0.003913965684572951
+      },
+      "trace_file": "no_delay-turn.json"
+    },
+    {
+      "condition": "no_delay",
+      "scenario": "arc",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.307272515871892,
+        0.12378737906376594,
+        0.13707574577228768
+      ],
+      "max_tilt_deg": 4.299924619536564,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "yaw_error_under_50pct": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.31266817240811784,
+        "active_yaw_deg": 47.43503616346041,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.006432644134363998,
+        "max_displacement_after_stop_m": 0.01232685953913292
+      },
+      "trace_file": "no_delay-arc.json"
+    },
+    {
+      "condition": "max_delay",
+      "scenario": "stand",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.01347612494382353,
+        -0.003471783800559286,
+        0.13664349323293104
+      ],
+      "max_tilt_deg": 5.2000956948912265,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "position_drift_under_5cm": true,
+          "final_rms_speed_under_2cm_s": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": -0.013772478402829422,
+        "active_yaw_deg": -1.812484261756332,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.008776715866425033,
+        "max_displacement_after_stop_m": 0.015675127945084005
+      },
+      "trace_file": "max_delay-stand.json"
+    },
+    {
+      "condition": "max_delay",
+      "scenario": "walk",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.5485399925934777,
+        -0.03507463658626047,
+        0.14040902269412764
+      ],
+      "max_tilt_deg": 5.2000956948912265,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.5628863783841385,
+        "active_yaw_deg": 8.280015198563492,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.13576523667082,
+        "max_displacement_after_stop_m": null
+      },
+      "trace_file": "max_delay-walk.json"
+    },
+    {
+      "condition": "max_delay",
+      "scenario": "stop",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.3101719305056167,
+        -0.021704651673938428,
+        0.13683440974766706
+      ],
+      "max_tilt_deg": 5.2000956948912265,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.3113593401969457,
+        "active_yaw_deg": 7.586378643384517,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.007030410582619188,
+        "max_displacement_after_stop_m": 0.019496767387603305
+      },
+      "trace_file": "max_delay-stop.json"
+    },
+    {
+      "condition": "max_delay",
+      "scenario": "turn",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.011104409232004703,
+        0.00871891488786893,
+        0.13708395901221188
+      ],
+      "max_tilt_deg": 5.2000956948912265,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "yaw_error_under_50pct": false,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": false,
+        "active_forward_displacement_m": -0.0027497140211994887,
+        "active_yaw_deg": 8.78991893687869,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.008033250409588459,
+        "max_displacement_after_stop_m": 0.008095946339967746
+      },
+      "trace_file": "max_delay-turn.json"
+    },
+    {
+      "condition": "max_delay",
+      "scenario": "arc",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.2953691617637991,
+        0.09834443886642262,
+        0.1372844182492489
+      ],
+      "max_tilt_deg": 5.2000956948912265,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "yaw_error_under_50pct": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.309736214245443,
+        "active_yaw_deg": 51.144135508926844,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.006487040549543248,
+        "max_displacement_after_stop_m": 0.018529334636922405
+      },
+      "trace_file": "max_delay-arc.json"
+    },
+    {
+      "condition": "low_grip_low_voltage",
+      "scenario": "stand",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.014777430048345397,
+        -0.005105879804400798,
+        0.13667362708168868
+      ],
+      "max_tilt_deg": 5.056087319511231,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "position_drift_under_5cm": true,
+          "final_rms_speed_under_2cm_s": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.014489655292086229,
+        "active_yaw_deg": -18.341846463809464,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.011545088760389208,
+        "max_displacement_after_stop_m": 0.0320106395108506
+      },
+      "trace_file": "low_grip_low_voltage-stand.json"
+    },
+    {
+      "condition": "low_grip_low_voltage",
+      "scenario": "walk",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.6165705630543147,
+        -0.09015089028810673,
+        0.14222758269241054
+      ],
+      "max_tilt_deg": 5.056087319511231,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.6309852496634918,
+        "active_yaw_deg": -7.606940150624562,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.13752575543439036,
+        "max_displacement_after_stop_m": null
+      },
+      "trace_file": "low_grip_low_voltage-walk.json"
+    },
+    {
+      "condition": "low_grip_low_voltage",
+      "scenario": "stop",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.3661045898045466,
+        -0.04307326742084851,
+        0.13696779118456798
+      ],
+      "max_tilt_deg": 5.056087319511231,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.35061253941964393,
+        "active_yaw_deg": -2.1906219844253965,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.013005506843006496,
+        "max_displacement_after_stop_m": 0.030972221476430133
+      },
+      "trace_file": "low_grip_low_voltage-stop.json"
+    },
+    {
+      "condition": "low_grip_low_voltage",
+      "scenario": "turn",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.03306159267000699,
+        0.0013588490334792908,
+        0.1373215261942722
+      ],
+      "max_tilt_deg": 5.056087319511231,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "yaw_error_under_50pct": false,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": false,
+        "active_forward_displacement_m": 0.021689526096036756,
+        "active_yaw_deg": 19.67037566377357,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.010413051075894653,
+        "max_displacement_after_stop_m": 0.025888938245551742
+      },
+      "trace_file": "low_grip_low_voltage-turn.json"
+    },
+    {
+      "condition": "low_grip_low_voltage",
+      "scenario": "arc",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.339948386072185,
+        0.13001764502200627,
+        0.13683901552197447
+      ],
+      "max_tilt_deg": 5.056087319511231,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "yaw_error_under_50pct": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.3238994744407708,
+        "active_yaw_deg": 48.11662578343223,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.01700342669792213,
+        "max_displacement_after_stop_m": 0.0438130170847196
+      },
+      "trace_file": "low_grip_low_voltage-arc.json"
+    },
+    {
+      "condition": "high_grip_high_voltage",
+      "scenario": "stand",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.015974344028921453,
+        -0.0012977234278790833,
+        0.13619113486579726
+      ],
+      "max_tilt_deg": 4.407374810816308,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "position_drift_under_5cm": true,
+          "final_rms_speed_under_2cm_s": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": -0.016130609698321755,
+        "active_yaw_deg": -1.1135098516351776,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.009655403565535316,
+        "max_displacement_after_stop_m": 0.01659895485507441
+      },
+      "trace_file": "high_grip_high_voltage-stand.json"
+    },
+    {
+      "condition": "high_grip_high_voltage",
+      "scenario": "walk",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.6299309373950358,
+        -0.0987798369035214,
+        0.13979761300926796
+      ],
+      "max_tilt_deg": 4.407374810816308,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.645088584771824,
+        "active_yaw_deg": -15.089111482638984,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.13185314591787267,
+        "max_displacement_after_stop_m": null
+      },
+      "trace_file": "high_grip_high_voltage-walk.json"
+    },
+    {
+      "condition": "high_grip_high_voltage",
+      "scenario": "stop",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.3690552155021844,
+        -0.01892610961549194,
+        0.13757426161805056
+      ],
+      "max_tilt_deg": 4.407374810816308,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.3681160392379338,
+        "active_yaw_deg": -3.574532974253576,
+        "requested_yaw_deg": 0.0,
+        "final_second_rms_speed_m_s": 0.005102574474172066,
+        "max_displacement_after_stop_m": 0.018766443608716016
+      },
+      "trace_file": "high_grip_high_voltage-stop.json"
+    },
+    {
+      "condition": "high_grip_high_voltage",
+      "scenario": "turn",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        -0.015826515458685006,
+        0.007522221378299589,
+        0.14214310491168197
+      ],
+      "max_tilt_deg": 5.320273341422938,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "yaw_error_under_50pct": false,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": false,
+        "active_forward_displacement_m": -0.002717167276947567,
+        "active_yaw_deg": 8.28114225657093,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.006489884915304433,
+        "max_displacement_after_stop_m": 0.003115539996772508
+      },
+      "trace_file": "high_grip_high_voltage-turn.json"
+    },
+    {
+      "condition": "high_grip_high_voltage",
+      "scenario": "arc",
+      "completed_without_fall": true,
+      "duration_s": 7.999999999999852,
+      "final_xyz_m": [
+        0.32077275916193343,
+        0.14311914954775284,
+        0.13779809083059028
+      ],
+      "max_tilt_deg": 4.407374810816308,
+      "assessment": {
+        "checks": {
+          "stayed_upright": true,
+          "forward_progress_over_20cm": true,
+          "yaw_error_under_50pct": true,
+          "final_rms_speed_under_2cm_s": true,
+          "drift_after_stop_under_5cm": true
+        },
+        "passed": true,
+        "active_forward_displacement_m": 0.33633501018529677,
+        "active_yaw_deg": 49.58529725220148,
+        "requested_yaw_deg": 68.75493814777445,
+        "final_second_rms_speed_m_s": 0.005849067197058808,
+        "max_displacement_after_stop_m": 0.020363091189478596
+      },
+      "trace_file": "high_grip_high_voltage-arc.json"
+    }
+  ],
+  "integration_sha256": {
+    "run_xgoduck_baseline.py": "6085de9125f668e908bee6bf58de2549fd89688575a934d885cf3eaf13891e35",
+    "evaluate_xgoduck.py": "5e39485233ee9baa1e5ba2459493d1ee74e9d0ff261dc7c1f00d694b1a61d4d8",
+    "xgoduck_metrics.py": "428201c56926f326591af3e3b2040b5349a635fff882bb3f88c7d62de1d4e8f9"
+  }
+}

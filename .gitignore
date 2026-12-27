@@ -6,6 +6,7 @@
 /artifacts/phase4-*/
 /artifacts/phase5-*/
 /artifacts/phase6-*/
+/artifacts/microduck/phase[2-6]-*/
 /backups/
 
 # ROS 2 workspace outputs

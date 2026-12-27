@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "integrity": "git-blob-sha1",
+  "sources": [
+    {
+      "repo": "LuwuDynamics/xgoduck_rl",
+      "commit": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "directory": "xgoduck/xgoduck_rl",
+      "files": {
+        "src/mjlab_microduck/robot/microduck/ball.xml": "42c3278eb5f5498e8204bc9696bf223c810e7d2e",
+        "src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml": "9fe5d275e4169c26808fdd56ebf28526c4604e41",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/head_pitch.STL": "c193af219730ad5aed09749c458271e3afe50a61",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/head_roll.STL": "fb641ee11d833a776e4560f3ed60f7f19eb4dc99",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/head_yaw.STL": "7f08d6d00529e65b2741e347365e44cd07fc1b99",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_ankle.STL": "f3b4f21a9871cf84c928e255fbcfdacd0b94c67e",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_front_tire.STL": "e64ef1f88ee60152db612834b94c855bf478bea4",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_hip_pitch.STL": "cdc577eedf264a8fb7f2a67bae9d50332b0e3ff3",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_hip_roll.STL": "11f2facf1b7a56c2c6f607586b8a47c207fba1bd",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_hip_yaw.STL": "a1cf467faf6b238ef9bc10e3ef3c689c060f8e05",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_knee.STL": "86819123998e39b1de127931724c97e46ca13dbe",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/left_rear_tire.STL": "6618d887d220c5a7676533bc330ebe8c7ede72f5",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/neck_pitch.STL": "e3fdda04361e88289e536a537fc745194d7d0143",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_ankle.STL": "70f52ae13d8e5702b2218540a7cf451117e89ebc",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_front_tire.STL": "36f27e47eac12fc7e27c2d2e79d22955dd2f5dfd",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_hip_pitch.STL": "8e9232f1fe464b8f7c53732d3742b832c7054385",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_hip_roll.STL": "db4463abacbb4ff659fa0345cd2cf20f65e4f06f",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_hip_yaw.STL": "d30efa2cbee2b08e61691bebf6428e36eb95ccc5",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_knee.STL": "f8e46dfc5bb58324a28a21cd04ccac5528861bf6",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/right_rear_tire.STL": "338845015af4f0053a7410c33a405deabfd7b948",
+        "src/mjlab_microduck/robot/xgoduck_roller/assets/trunk_base.STL": "14b7f72e26068e560346520412816a9298af0c9b",
+        "src/mjlab_microduck/robot/xgoduck_roller/robot_backlash.xml": "649a34dec3f99877145c4fc7800d1f6e0c05fe58",
+        "src/mjlab_microduck/robot/xgoduck_roller_constants.py": "109e027e47dbc97db9950156900677e63cc9fa3b",
+        "src/mjlab_microduck/tasks/xgoduck_tricks_env_cfg.py": "529e86c6aa414013826ecb35da0c4115fc34bdce",
+        "src/mjlab_microduck/tasks/xgoduck_velocity_swizzle_env_cfg.py": "a25f6d030da6e80b38ab5f5d2926fc3f00cc2acd"
+      }
+    },
+    {
+      "repo": "LuwuDynamics/xgoduck_runtime_arduino",
+      "commit": "6186a14d53d3c4631651c33c76942721df454c82",
+      "directory": "xgoduck/xgoduck_runtime",
+      "files": {
+        "python/controller.py": "235269b073238626b7b93fce54fe086176221ed7",
+        "python/recovery.py": "f188dc12f292b329c23327167263c7ebb4be8a67",
+        "python/xgoduck_ballkick_left.onnx": "297fd36a80bf74c14493dcefa6662c28a03af7b7",
+        "python/xgoduck_ballkick_right.onnx": "c63ca795d168d0dd07385e2cb4e8ba0a0df091d6",
+        "python/xgoduck_getup.onnx": "434d983bb0b493760a887fae165b078a9d12ff05",
+        "python/xgoduck_pick.onnx": "388c2d49b5cbe0701a7065ddca3f2b5c1bae158a",
+        "python/xgoduck_roller.onnx": "59c938e7cc90cc8acbc86a9f6861b77757fdc68f",
+        "python/xgoduck_roulade.onnx": "13b85c68146cade8501bd18761c617642ec123ee",
+        "python/xgoduck_sitstand.onnx": "2c56dc7554f40227cbdf60d8e5d9e08f939a7cee"
+      }
+    }
+  ]
+}

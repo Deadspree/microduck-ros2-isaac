@@ -1,0 +1,487 @@
+[
+  {
+    "behavior": "getup",
+    "profile": "runtime",
+    "policy_file": "xgoduck_getup.onnx",
+    "policy_sha256": "d0005301534288e186c52ecc9ee4c354c134008cec744c2d6b0288c65a48715f",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      -0.07981491865595143,
+      -0.02002619121864883,
+      0.13691272459114298
+    ],
+    "checks": {
+      "ended_upright": true,
+      "started_fallen": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.07446509996764238,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "getup.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "sitstand",
+    "profile": "runtime",
+    "policy_file": "xgoduck_sitstand.onnx",
+    "policy_sha256": "c8c912187b93c6b701d90c64aba0a4e9c26b30f7eb14a9f01108c706519007f7",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      -0.004644793874868151,
+      -0.0024827020031291894,
+      0.13673248802931218
+    ],
+    "checks": {
+      "ended_upright": true,
+      "sat_down": true,
+      "knees_folded": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.0891319527583487,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "sitstand.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "pick",
+    "profile": "runtime",
+    "policy_file": "xgoduck_pick.onnx",
+    "policy_sha256": "f34e990dda785e9a8c53890bdcd0f7f1d457592691fd3703f3776b48fb2d14b8",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.015687659953862863,
+      -0.003375573771504568,
+      0.13698545178113875
+    ],
+    "checks": {
+      "ended_upright": true
+    },
+    "task_completed": null,
+    "minimum_height_m": 0.1280287190195515,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Pickup body motion only; grasp not modeled",
+    "video": "pick.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "kick_left",
+    "profile": "runtime",
+    "policy_file": "xgoduck_ballkick_left.onnx",
+    "policy_sha256": "3476e99a4d400dad9ff8a61167dc3bd9556b953cbbfcaffdda24e5d744c32873",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.049224166803260375,
+      -0.002128263324914988,
+      0.13658957885332726
+    ],
+    "checks": {
+      "ended_upright": true,
+      "intended_foot_hit_ball": true,
+      "ball_moved_forward": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.13256857088914775,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 7,
+    "ball_contact_geoms": [
+      "left_foot_collision"
+    ],
+    "ball_displacement_m": [
+      7.36065389557039,
+      -2.185029086081964,
+      -6.792933326930928e-05
+    ],
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "kick_left.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "kick_right",
+    "profile": "runtime",
+    "policy_file": "xgoduck_ballkick_right.onnx",
+    "policy_sha256": "ddba8e793d5f2c8a47d25756fa4bc0f6d39cf46686ff3929a404ca46c7f7fb46",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.04704096917347857,
+      -0.005141722994485418,
+      0.13695137897254409
+    ],
+    "checks": {
+      "ended_upright": true,
+      "intended_foot_hit_ball": true,
+      "ball_moved_forward": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.13355305700541875,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 8,
+    "ball_contact_geoms": [
+      "right_foot_collision"
+    ],
+    "ball_displacement_m": [
+      7.380373052702022,
+      2.6390088367784825,
+      -6.792933326930928e-05
+    ],
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "kick_right.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "roulade",
+    "profile": "runtime",
+    "policy_file": "xgoduck_roulade.onnx",
+    "policy_sha256": "8a423dde2ce9d5c74e0b12c22a59ef5d5a82b7ab75eccbb5da6632d21db867e7",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.4689426609416873,
+      -0.042367658458547994,
+      0.1369193845293313
+    ],
+    "checks": {
+      "ended_upright": true,
+      "rotated_at_least_310_degrees": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.0424079515769428,
+    "max_roll_progress_deg": 362.6619349123148,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "roulade.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "roller",
+    "profile": "runtime",
+    "policy_file": "xgoduck_roller.onnx",
+    "policy_sha256": "6eed2d1514296294e2183125267801e59ee2d7fa62480780f9d3fd9999873884",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck_roller/robot_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.5277286970411696,
+      0.00883259257826399,
+      0.14948549678190706
+    ],
+    "checks": {
+      "ended_upright": true,
+      "moved_forward": true,
+      "has_four_passive_wheels": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.14273459694352647,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "roller.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "backward",
+    "profile": "runtime",
+    "policy_file": "xgoduck_walk.onnx",
+    "policy_sha256": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      -0.16960377185463266,
+      -0.016503012107463987,
+      0.13732016784416087
+    ],
+    "checks": {
+      "ended_upright": true,
+      "moved_backward": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.1366093188239666,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "backward.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "sidestep",
+    "profile": "runtime",
+    "policy_file": "xgoduck_walk.onnx",
+    "policy_sha256": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.08123603020396852,
+      0.10764805987317551,
+      0.13660565518910192
+    ],
+    "checks": {
+      "ended_upright": true,
+      "moved_left": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.13641491666515013,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "sidestep.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  },
+  {
+    "behavior": "head",
+    "profile": "runtime",
+    "policy_file": "xgoduck_walk.onnx",
+    "policy_sha256": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+    "policy_input_shape": [
+      1,
+      61
+    ],
+    "policy_output_shape": [
+      1,
+      14
+    ],
+    "model_source": "reference/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/robot_allcollisions_backlash.xml",
+    "duration_s": 7.999999999999852,
+    "ended_upright": true,
+    "final_xyz_m": [
+      0.01834761000385504,
+      -0.0015918244142627048,
+      0.13673484677841385
+    ],
+    "checks": {
+      "ended_upright": true,
+      "head_yaw_sweep_over_0_3_rad": true
+    },
+    "task_completed": true,
+    "minimum_height_m": 0.1366093188239666,
+    "max_roll_progress_deg": 0.0,
+    "ball_contact_substeps": 0,
+    "ball_contact_geoms": [],
+    "ball_displacement_m": null,
+    "beak_joint_modeled": false,
+    "grasp_validated": false,
+    "result": "Behavior checks passed in simulation",
+    "video": "head.mp4",
+    "integration_sha256": "119dd534ba0ef8f3ea262e64f8309085473de43f304ce83fdabb6eeaef1b84a5",
+    "source_commits": {
+      "LuwuDynamics/xgoduck_rl": "a4c78aacd5eaa724cf246fe12d24bfe1e837fa50",
+      "LuwuDynamics/xgoduck_runtime_arduino": "6186a14d53d3c4631651c33c76942721df454c82"
+    },
+    "limitations": [
+      "CPU simulation with ideal sensors and nominal BAM dynamics",
+      "Simplified behavior transitions; not the full hardware runtime",
+      "No articulated beak; pickup is a body-motion demo only",
+      "Ended upright is not proof of task completion or hardware success"
+    ]
+  }
+]

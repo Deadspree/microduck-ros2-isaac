@@ -1,113 +1,71 @@
-# MicroDuck ROS 2 + Isaac Sim
+# MicroDuck and XGO Duck robotics workspace
 
-[简体中文](README.zh-CN.md) · [Read the tutorial](https://osrbot.github.io/microduck-ros2-isaac/)
+[简体中文](README.zh-CN.md) · [Repository layout](docs/common/repository-layout.md)
 
-This repository provides a hands-on tutorial for using the public
-[Pollen Robotics MicroDuck](https://pollen-robotics.com/microduck/) model with
-ROS 2 Jazzy and NVIDIA Isaac Sim. It has three practical paths:
+Choose the robot you are working with. Each robot owns its scripts, model assets,
+source revisions and configuration; ROS 2 packages share one workspace.
 
-- open the complete robot in RViz and move its joints with sliders;
-- open the included USD in Isaac Sim and play the released walking, sitting,
-  ground-pick, kick, and roll policies;
-- train a new flat-ground velocity policy with the native Isaac Lab task, or
-  drive the Isaac playground from ROS 2.
+| Robot | Start here | Available workflows |
+| --- | --- | --- |
+| **MicroDuck** | [MicroDuck guide](robots/microduck/README.md) | ROS 2/RViz, MuJoCo policy playback, Isaac Sim and Isaac Lab training |
+| **XGO Duck** | [XGO Duck guide](robots/xgoduck/README.md) | CPU MuJoCo walking and behavior demos; experimental physical-runtime bridge |
 
-Start with ROS 2 for the quickest setup. Isaac Sim is not required for that
-path.
+The XGO hardware has 15 motors. Its supplied simulation models have 14 actuated
+joints and no independent beak articulation. The MicroDuck description and
+production model include the mouth; historical simulation assets also include
+a 14-joint variant. Keep model and policy configuration with the correct robot.
 
-## Try the beak
+## Quick start: XGO Duck without hardware
 
-[Pick up a block](docs/guide/production.md) starts with a three-second replay. You can try the pickup, kicks and roller skates on a CPU. In RViz, drag the `mouth` slider to move the lower beak.
-
-[Training with the new model](docs/isaac/training.md#production) uses its own USD and log directory.
-Use the generated USD to [train rolls with the beak joint](docs/guide/production.md#roll). Use the bundled 14-joint USD to [reproduce the original 39-roll run](docs/isaac/continuous-roll.md).
-
-## ROS 2 quick start
-
-Install ROS 2 Jazzy Desktop and `python3-colcon-common-extensions`, then run:
+Run from the repository root:
 
 ```bash
-git clone https://github.com/osrbot/microduck-ros2-isaac.git
-cd microduck-ros2-isaac/ros2_ws
+./robots/xgoduck/scripts/setup_xgoduck_env.sh
+python3 robots/xgoduck/scripts/fetch_xgoduck.py --behaviors
+./robots/xgoduck/scripts/run_xgoduck.sh --scenario walk \
+  --output work/xgoduck/my-walk.json
+```
+
+See [XGO behavior demos](docs/xgoduck/behaviors.md) for videos, policy inventory
+and rendering commands. Physical-robot validation remains a separate step.
+
+## Quick start: MicroDuck in RViz
+
+With ROS 2 Jazzy installed:
+
+```bash
 source /opt/ros/jazzy/setup.bash
+cd ros2_ws
 colcon build --symlink-install
 source install/setup.bash
 ros2 launch microduck_description view_microduck.launch.py use_gui:=true
 ```
 
-MicroDuck should appear in RViz. Use the Joint State Publisher window to move
-its 15 joints. See the
-[ROS 2 tutorial](https://osrbot.github.io/microduck-ros2-isaac/ros2/) for camera
-controls and missing-part checks.
+See the [MicroDuck guide](robots/microduck/README.md) for simulation and training.
 
-Run an automatic nodding, stepping, and bowing routine without Isaac:
+## Where things live
 
-```bash
-ros2 launch microduck_examples rviz_motion_demo.launch.py
-```
+- `robots/microduck/` and `robots/xgoduck/`: robot implementations and source locks.
+- `ros2_ws/src/<robot>/`: ROS 2 packages, with their existing package names.
+- `shared/`: robot-independent experiment utilities.
+- `docs/microduck/`, `docs/xgoduck/`, `docs/common/`: tutorials and shared guidance.
+- `tests/<robot>/` and `tests/shared/`: tests grouped by ownership.
+- `artifacts/<robot>/`: recorded results and provenance; historical records retain their original paths and checksums.
+- `reference/<robot>/` and `work/<robot>/`: ignored downloads, environments and generated results. Shared tooling caches use `work/shared/`.
 
-See the [ROS 2 examples](https://osrbot.github.io/microduck-ros2-isaac/ros2/examples)
-for the RViz motions, ROS-to-Isaac showcase, and keyboard controls.
+Run commands directly from `robots/<robot>/scripts/` or `shared/scripts/`.
+The former root `scripts/` entry points have been removed. Previous documentation
+URLs redirect to the new locations when the site is built. See the
+[migration notes](docs/common/repository-layout.md).
 
-## Isaac Sim playground
-
-The included USD stage is:
-
-```text
-assets/isaac/robot_allcollisions/robot_allcollisions.usda
-```
-
-Open that file in Isaac Sim to inspect the model. To open the multi-skill
-playground, use an existing Isaac Sim and Isaac Lab installation:
+## Validation and licensing
 
 ```bash
-./scripts/fetch_upstream.sh
-export ISAACLAB_DIR=/path/to/IsaacLab
-./scripts/setup_isaac_python_env.sh
-./scripts/run_isaac_playground.sh --follow-camera --viz kit
+python3 -m unittest discover -s tests -v
 ```
 
-See the [Isaac Sim tutorial](https://osrbot.github.io/microduck-ros2-isaac/isaac/)
-for the keyboard map, ROS 2 bridge, training task, and headless checks.
-
-## Isaac Lab training smoke
-
-The repository includes the native task
-`Isaac-MicroDuck-Velocity-Flat-v0`. Start with a five-iteration pipeline check:
-
-```bash
-export ISAACLAB_DIR=/path/to/IsaacLab
-./scripts/train_isaac_velocity.sh
-```
-
-Five iterations validate task registration, simulation, PPO updates, and
-checkpoint output; they are not enough to learn a gait. See the
-[training tutorial](https://osrbot.github.io/microduck-ros2-isaac/isaac/training).
-
-## What is in the repository
-
-- `ros2_ws/src/microduck_description/`: ROS 2 description package, meshes,
-  launch file, and RViz configuration.
-- `ros2_ws/src/microduck_control_bridge/`: ROS commands and Isaac telemetry for
-  the localhost playground.
-- `ros2_ws/src/microduck_examples/`: RViz-only motions and automatic
-  ROS-to-Isaac showcase programs.
-- `assets/isaac/`: the generated USD used by the Isaac tutorial.
-- `source/microduck_isaac_lab/`: native Isaac Lab task and RSL-RL PPO config.
-- `scripts/`: setup, conversion, playback, training, validation, and
-  maintenance tools.
-- `docs/`: the bilingual tutorial website.
-- `artifacts/`: technical test records for contributors who want the details.
-
-This project focuses on visualization, simulation, and learning experiments.
-It does not include a physical robot driver or `ros2_control`. The Isaac task
-uses an implicit-PD approximation and is not a sim-to-real claim.
-
-## Credits and licensing
-
-This is an independent community project and is not endorsed by Pollen
-Robotics. Original integration code and documentation are Apache-2.0.
-Upstream STL meshes and converted mesh geometry use CC BY-NC-SA 4.0; MJCF XML
-and the generated Xacro description use Apache-2.0. A distribution containing
-both is not Apache-only. See [`NOTICE-MICRODUCK.md`](NOTICE-MICRODUCK.md) before
-redistribution or commercial use.
+Simulation tests additionally need the relevant environment and downloaded
+inputs. ROS and Isaac runtime checks need their respective installations.
+Original integration code uses Apache-2.0; upstream assets retain their own
+terms. Read [MicroDuck attribution](robots/microduck/NOTICE.md) or
+[XGO attribution](robots/xgoduck/NOTICE.md) for the robot you use.

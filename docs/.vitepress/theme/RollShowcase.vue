@@ -33,10 +33,10 @@ const copy = computed(() => lang.value.startsWith('zh') ? {
       preload="metadata"
       width="1920"
       height="1080"
-      :poster="withBase('/media/continuous-roll/poster.jpg')"
+      :poster="withBase('/microduck/media/continuous-roll/poster.jpg')"
       :aria-label="copy.video"
     >
-      <source :src="withBase('/media/continuous-roll/continuous-forward-roll.mp4')" type="video/mp4" />
+      <source :src="withBase('/microduck/media/continuous-roll/continuous-forward-roll.mp4')" type="video/mp4" />
       {{ copy.fallback }}
     </video>
     <figcaption>
@@ -48,7 +48,7 @@ const copy = computed(() => lang.value.startsWith('zh') ? {
       <div><dt>{{ copy.resets }}</dt><dd>{{ result.video.resets }}<small>{{ copy.resetUnit }}</small></dd></div>
       <div><dt>{{ copy.gap }}</dt><dd>{{ result.video.maximum_full_turn_gap_seconds.toFixed(2) }}<small>{{ copy.timeUnit }}</small></dd></div>
     </dl>
-    <a class="roll-video-link" :href="withBase('/media/continuous-roll/continuous-forward-roll.mp4')">{{ copy.open }}</a>
+    <a class="roll-video-link" :href="withBase('/microduck/media/continuous-roll/continuous-forward-roll.mp4')">{{ copy.open }}</a>
   </figure>
 </template>
 

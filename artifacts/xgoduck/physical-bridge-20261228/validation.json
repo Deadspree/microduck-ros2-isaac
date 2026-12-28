@@ -1,0 +1,113 @@
+{
+  "validated_at_utc": "2026-12-28T08:02:07.956867+00:00",
+  "board_observation": {
+    "ssh_user": "arduino",
+    "ip": "10.0.2.39",
+    "architecture": "aarch64",
+    "os": "Debian GNU/Linux 13.2",
+    "device_tree_model": "Arduino SA,Imola",
+    "network_interface": "wlan0",
+    "installed_firmware_revision": null
+  },
+  "live_ros_readonly_check": {
+    "passed": true,
+    "robot_url": "http://10.0.2.39:9527",
+    "read_only": true,
+    "runtime_samples": 13,
+    "bridge_samples": 13,
+    "connected_diagnostics": 13,
+    "disconnected_diagnostics": 0,
+    "servo_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      20,
+      21,
+      22,
+      23,
+      24,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "imu_ok": true,
+    "runtime_mode": "shadow",
+    "runtime_enabled": false,
+    "mcu_servo_writes": 0,
+    "battery_voltage_v": 8.0,
+    "maximum_reported_feedback_age_ms": 12.63196100001096,
+    "median_ros_status_interval_s": 0.3150374034885317,
+    "maximum_ros_status_interval_s": 1.1158167743124068,
+    "http_timeout_s": 1.0,
+    "use_sim_time": false,
+    "startup_parameters_read_only": true,
+    "published_topics": {
+      "/parameter_events": [
+        "rcl_interfaces/msg/ParameterEvent"
+      ],
+      "/rosout": [
+        "rcl_interfaces/msg/Log"
+      ],
+      "/xgoduck/bridge_status": [
+        "std_msgs/msg/String"
+      ],
+      "/xgoduck/runtime_status": [
+        "std_msgs/msg/String"
+      ]
+    },
+    "motion_readiness_reason": "Runtime is not ready: mode must be 'policy'"
+  },
+  "network_motion_timeout_readonly_check": {
+    "read_only": true,
+    "requests": 30,
+    "http_timeout_s": 0.15,
+    "successful_reads": 22,
+    "failed_reads": 8,
+    "maximum_successful_response_s": 0.20838476810604334
+  },
+  "on_robot_loopback_readonly_check": {
+    "requests": 20,
+    "successful_reads": 20,
+    "failed_reads": 0,
+    "http_timeout_s": 0.15,
+    "maximum_response_s": 0.03400973400005114
+  },
+  "initial_long_timeout_network_reads": {
+    "requests": 12,
+    "successful_reads": 12,
+    "failed_reads": 0,
+    "minimum_response_s": 0.0140945790335536,
+    "maximum_response_s": 0.6426658518612385
+  },
+  "unit_suite": {
+    "tests_run": 154,
+    "skipped": 5,
+    "failures": 0,
+    "focused_bridge_tests_passed": 13
+  },
+  "documentation_build_passed": true,
+  "shell_syntax_passed": true,
+  "bridge_image": "sha256:68623910d12e3133bd66a48e47ea3f3807be74e6010e1f69ac42b2c1bce413b5",
+  "ros_domain_id": 83,
+  "simulation_domain_id": 82,
+  "physical_velocity_forwarding_validated": false,
+  "motion_commands_sent_by_this_work": 0,
+  "robot_software_or_configuration_changed": false,
+  "user_reported_vendor_walking_reliable": true,
+  "source_sha256": {
+    "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/client.py": "923c53613154af1d20b20d7e7bfa5451dcecc929e0c74cde7e55f9b21a91441c",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/node.py": "b0504563a830058fff688485965c5b48ef67ba12da09a1d5bf2849bdf4fd98b3",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/launch/runtime_bridge.launch.py": "c0928dbaef1abe7e89fd6f8367d336f0305a66194703a93766f49eb81ef9a116",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/setup.py": "26cbc23ad349066a6cb27e5ce050c22c9fc5503faa84b061b98e857990174615",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/package.xml": "a7827edb07bf1abd06422cbf69081bc29f7dae5e698124cf1aa4b992039e46b6",
+    "robots/xgoduck/scripts/run_ros2_bridge.sh": "57f1c5a71cebc17f34dd02cf9560b34bc23ab6fa6bea14abfecc330691356242",
+    "robots/xgoduck/hardware/ros2/Dockerfile": "425bbd41103843b769f8d720011f1b971be9302c9fbe2dbc255f616cc63e8a9d",
+    "robots/xgoduck/hardware/ros2/Dockerfile.dockerignore": "c69e749f0cdd21afb787a45f97d95269ff49eec865c4ec85f857b866e6ee1cb7",
+    "robots/xgoduck/hardware/ros2/entrypoint.sh": "1b0ee7f5a977f95e02fd7ba888439562d651f61303da54f1e0312f45f0e02b48",
+    "tests/xgoduck/test_xgoduck_bridge.py": "35c4c38783e942d11bbfdef5d78a0530732668629136d0d29c164fd76059171e"
+  }
+}

@@ -181,10 +181,13 @@ RViz tools. Moving the view changes the camera; velocity commands move the robot
 After editing this configuration in the checkout, reopen RViz with the helper;
 configuration-only changes do not require rebuilding the desktop image.
 
-The current configuration has no mesh-based RobotModel. Showing the full XGO
-geometry in RViz needs an XGO URDF/robot-description package, which is separate
-from the native display connection. The 14 articulated TF frames are available
-now; the independent beak is still absent from the simulation model.
+The configuration now includes **XGO robot**, a RobotModel display backed by
+`xgoduck_description` and measured joint states. If upgrading from lesson 3,
+rebuild with `desktop-build` and restart the container before reopening RViz.
+[Lesson 4](ros2-milestone4.md) explains mesh loading and the separate base/link
+TF publishers. The independent beak is still absent from the simulation model.
+With [lesson 5](ros2-milestone5.md), the same configuration also shows the lab
+geometry and body-mounted range scan, starting with a wider camera view.
 
 In the terminal on that desktop, try:
 

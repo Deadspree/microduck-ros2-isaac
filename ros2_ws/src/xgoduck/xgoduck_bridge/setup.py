@@ -1,5 +1,6 @@
 """Install the physical XGO Duck runtime adapter."""
 from setuptools import find_packages, setup
+from glob import glob
 
 setup(
     name="xgoduck_bridge",
@@ -8,6 +9,7 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/xgoduck_bridge"]),
         ("share/xgoduck_bridge", ["package.xml", "README.md"]),
+        ("share/xgoduck_bridge/launch", glob("launch/*.launch.py")),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
@@ -18,5 +20,7 @@ setup(
     entry_points={"console_scripts": [
         "xgoduck_bridge = xgoduck_bridge.node:main",
         "xgoduck_probe = xgoduck_bridge.client:main",
+        "xgoduck_tof = xgoduck_bridge.tof_node:main",
+        "validate_tof = xgoduck_bridge.validate_tof:main",
     ]},
 )

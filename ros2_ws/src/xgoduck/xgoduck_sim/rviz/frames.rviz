@@ -10,18 +10,57 @@ Visualization Manager:
     Fixed Frame: xgoduck/odom
     Frame Rate: 10
   Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Lab geometry truth
+      Enabled: true
+      Topic:
+        Value: /sim/xgoduck/scene
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/LaserScan
+      Name: Simulated lidar
+      Enabled: true
+      Topic:
+        Value: /sim/xgoduck/scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Style: Points
+      Size (Pixels): 4
+      Size (m): 0.015
+      Color Transformer: FlatColor
+      Color: 210; 255; 70
+      Decay Time: 0
+    - Class: rviz_default_plugins/RobotModel
+      Name: XGO robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /sim/xgoduck/robot_description
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      TF Prefix: xgoduck
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+      Update Interval: 0
     - Class: rviz_default_plugins/Grid
       Name: Floor grid
       Enabled: true
-      Cell Size: 0.1
-      Plane Cell Count: 30
+      Cell Size: 0.25
+      Plane Cell Count: 20
       Reference Frame: <Fixed Frame>
     - Class: rviz_default_plugins/TF
       Name: XGO frames
       Enabled: true
       Frames:
         All Enabled: true
-      Marker Scale: 0.12
+      Marker Scale: 0.035
       Show Axes: true
       Show Arrows: true
       Show Names: false
@@ -60,8 +99,8 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/Orbit
       Name: Current View
-      Distance: 1.0
-      Pitch: 0.6
+      Distance: 6.4
+      Pitch: 1.15
       Yaw: 0.8
       Target Frame: xgoduck/base_footprint
 Window Geometry:

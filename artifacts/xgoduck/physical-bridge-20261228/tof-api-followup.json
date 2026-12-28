@@ -1,0 +1,294 @@
+{
+  "observed_at_utc": "2026-12-28T08:28:43.841634+00:00",
+  "samples": [
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12384,
+      "sample_ms": 2461238,
+      "age_ms": 66790,
+      "fresh": false,
+      "valid_zones": 0,
+      "min_mm": null,
+      "max_mm": null,
+      "center_mm": null,
+      "errors": 0,
+      "error_message": "Distance frame is stale; do not use it as a current measurement.",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12721,
+      "sample_ms": 2528130,
+      "age_ms": 120,
+      "fresh": true,
+      "valid_zones": 25,
+      "min_mm": 2,
+      "max_mm": 887,
+      "center_mm": 868.5,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12722,
+      "sample_ms": 2528331,
+      "age_ms": 138,
+      "fresh": true,
+      "valid_zones": 29,
+      "min_mm": 1,
+      "max_mm": 898,
+      "center_mm": 839.5,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12724,
+      "sample_ms": 2528731,
+      "age_ms": 30,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 860,
+      "center_mm": 860,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12726,
+      "sample_ms": 2529120,
+      "age_ms": 143,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 900,
+      "center_mm": 887.0,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12728,
+      "sample_ms": 2529523,
+      "age_ms": 156,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 869,
+      "center_mm": 869,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12730,
+      "sample_ms": 2529912,
+      "age_ms": 81,
+      "fresh": true,
+      "valid_zones": 22,
+      "min_mm": 2,
+      "max_mm": 885,
+      "center_mm": 885,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12731,
+      "sample_ms": 2530114,
+      "age_ms": 176,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 884,
+      "center_mm": 873.0,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12734,
+      "sample_ms": 2530709,
+      "age_ms": 89,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 891,
+      "center_mm": 871.0,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12736,
+      "sample_ms": 2531110,
+      "age_ms": 63,
+      "fresh": true,
+      "valid_zones": 25,
+      "min_mm": 1,
+      "max_mm": 910,
+      "center_mm": 877.5,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12737,
+      "sample_ms": 2531311,
+      "age_ms": 114,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 857,
+      "center_mm": 857,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12738,
+      "sample_ms": 2531511,
+      "age_ms": 209,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 856,
+      "center_mm": 856,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    }
+  ],
+  "forward_avoidance_summary": {
+    "enabled": false,
+    "available": false,
+    "state": "disabled",
+    "scale": 1.0,
+    "forward_ready": true,
+    "front_distance_mm": null,
+    "valid_front_zones": 0,
+    "age_ms": null,
+    "frame_seq": null,
+    "stop_distance_mm": 100.0,
+    "slow_distance_mm": 150.0,
+    "blocking_reason": "",
+    "roi_rows": [
+      2,
+      6
+    ],
+    "roi_columns": [
+      2,
+      6
+    ],
+    "stop_count": 0,
+    "last_stop": null,
+    "awaiting_new_command_sources": []
+  }
+}

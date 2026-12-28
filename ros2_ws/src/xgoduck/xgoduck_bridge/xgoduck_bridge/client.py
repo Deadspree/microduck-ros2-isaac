@@ -101,8 +101,9 @@ class RuntimeClient:
                 or parsed.username or parsed.password or parsed.query or parsed.fragment
                 or parsed.path not in ("", "/")):
             raise ValueError("robot_url must be an origin such as http://192.168.1.42:9527")
-        if not finite_number(timeout) or not 0 < timeout <= 0.25:
-            raise ValueError("HTTP timeout must be greater than zero and at most 0.25 seconds")
+        maximum_timeout = 0.25 if allow_motion else 2.0
+        if not finite_number(timeout) or not 0 < timeout <= maximum_timeout:
+            raise ValueError(f"HTTP timeout must be greater than zero and at most {maximum_timeout:g} seconds")
         self.url, self.timeout = robot_url.rstrip("/"), timeout
         self.allow_motion = allow_motion
         # Robot traffic must stay direct even when the PC has HTTP proxy settings.
@@ -140,13 +141,21 @@ class RuntimeClient:
             raise ValueError(f"Runtime did not accept the command: {result}")
         return result
 
+    def tof_status(self):
+        result = self._request("/api/tof/status")
+        if not isinstance(result.get("state"), str):
+            raise ValueError("Unrecognized ToF status; check the installed DRADUCK runtime")
+        return result
+
 
 def main():
     parser = argparse.ArgumentParser(description="Read XGO Duck status without enabling motors")
     parser.add_argument("robot_url", help="For example http://192.168.1.42:9527")
+    parser.add_argument("--http-timeout-s", type=float, default=1.0,
+                        help="Read-only request timeout, up to 2 seconds (default: 1)")
     args = parser.parse_args()
     try:
-        status = RuntimeClient(args.robot_url).status()
+        status = RuntimeClient(args.robot_url, timeout=args.http_timeout_s).status()
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Could not read XGO Duck: {exc}\n")
     keys = ("mode", "input_source", "enabled", "active_model", "motors",

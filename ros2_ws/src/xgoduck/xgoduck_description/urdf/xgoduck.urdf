@@ -1,0 +1,346 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="xgoduck">
+  <!-- Generated from xgoduck_rl a4c78aacd5eaa724cf246fe12d24bfe1e837fa50; see NOTICE.md. -->
+  <!-- Visualization only: effective motor + backlash angles; no independent beak. -->
+  <material name="xgo_shell">
+    <color rgba="0.78 0.83 0.88 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/trunk_base.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/trunk_base.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hip_yaw_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_hip_yaw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_hip_yaw.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_yaw" type="revolute">
+    <parent link="base_link" />
+    <child link="left_hip_yaw_link" />
+    <origin xyz="0.02 0.0175 -0.026" rpy="-3.1415853071858217 1.4419411476641983e-12 -1.5708005694372709" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.24617993877991495" upper="0.47617993877991494" effort="0" velocity="0" />
+  </joint>
+  <link name="left_hip_roll_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_hip_roll.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_hip_roll.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_roll" type="revolute">
+    <parent link="left_hip_yaw_link" />
+    <child link="left_hip_roll_link" />
+    <origin xyz="0 -0.0145 0.0145" rpy="-1.57079432683914 -1.5707923268391404 -3.1415906535785254" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.4101523742186674" upper="0.4101523742186674" effort="0" velocity="0" />
+  </joint>
+  <link name="left_hip_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_hip_pitch.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_hip_pitch.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_pitch" type="revolute">
+    <parent link="left_hip_roll_link" />
+    <child link="left_hip_pitch_link" />
+    <origin xyz="0 0.0225 -0.0165" rpy="-1.5707997215132259 1.0190992745365783 -2.7684559178274742e-07" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5969762655749198" upper="1.5969762655747031" effort="0" velocity="0" />
+  </joint>
+  <link name="left_knee_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_knee.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_knee.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_knee" type="revolute">
+    <parent link="left_hip_pitch_link" />
+    <child link="left_knee_link" />
+    <origin xyz="0.041977 0 0" rpy="-3.1415853071729498 5.2620032837646089e-12 -1.0190992892276789" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5969762655749269" upper="1.596976265574696" effort="0" velocity="0" />
+  </joint>
+  <link name="left_ankle_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_ankle.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/left_ankle.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_ankle" type="revolute">
+    <parent link="left_knee_link" />
+    <child link="left_ankle_link" />
+    <origin xyz="0.042 0 -0.024" rpy="3.1415853071697932 0 -0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5969762655748168" upper="1.5969762655748061" effort="0" velocity="0" />
+  </joint>
+  <link name="neck_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/neck_pitch.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/neck_pitch.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="neck_pitch" type="revolute">
+    <parent link="base_link" />
+    <child link="neck_pitch_link" />
+    <origin xyz="0.041 0.0145 0.0095" rpy="-1.57079432683914 -1.5707923268391404 -3.1415906535785254" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.3823744289722599" upper="1.0733774899765125" effort="0" velocity="0" />
+  </joint>
+  <link name="head_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/head_pitch.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/head_pitch.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_pitch" type="revolute">
+    <parent link="neck_pitch_link" />
+    <child link="head_pitch_link" />
+    <origin xyz="0.05 0 0" rpy="-3.1415853071858217 1.4419411476641983e-12 -1.5708005694372709" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.858775653373961" upper="1.858775653373961" effort="0" velocity="0" />
+  </joint>
+  <link name="head_yaw_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/head_yaw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/head_yaw.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_yaw" type="revolute">
+    <parent link="head_pitch_link" />
+    <child link="head_yaw_link" />
+    <origin xyz="0 -0.01925 -0.0145" rpy="-1.57079432683914 1.5707923268391404 3.1415906535785254" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.9932396671702879" upper="2.993239667170263" effort="0" velocity="0" />
+  </joint>
+  <link name="head_roll_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/head_roll.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/head_roll.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_roll" type="revolute">
+    <parent link="head_yaw_link" />
+    <child link="head_roll_link" />
+    <origin xyz="0 -0.0179 0.0145" rpy="1.5708005694372709 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.46251225177850619" upper="0.46251225177848843" effort="0" velocity="0" />
+  </joint>
+  <link name="right_hip_yaw_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_hip_yaw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_hip_yaw.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hip_yaw" type="revolute">
+    <parent link="base_link" />
+    <child link="right_hip_yaw_link" />
+    <origin xyz="0.02 -0.0175 -0.026" rpy="-3.1415853071858217 1.4419411476641983e-12 -1.5708005694372709" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.47617993877991494" upper="0.24617993877991495" effort="0" velocity="0" />
+  </joint>
+  <link name="right_hip_roll_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_hip_roll.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_hip_roll.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hip_roll" type="revolute">
+    <parent link="right_hip_yaw_link" />
+    <child link="right_hip_roll_link" />
+    <origin xyz="0 -0.0145 0.0145" rpy="-1.57079432683914 1.5707923268391404 3.1415906535785254" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.4101523742186674" upper="0.4101523742186674" effort="0" velocity="0" />
+  </joint>
+  <link name="right_hip_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_hip_pitch.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_hip_pitch.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hip_pitch" type="revolute">
+    <parent link="right_hip_roll_link" />
+    <child link="right_hip_pitch_link" />
+    <origin xyz="0 0.0225 -0.0165" rpy="1.5708002071062155 1.0191011989337746 3.1415851017010734" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5969762655748416" upper="1.5969762655747812" effort="0" velocity="0" />
+  </joint>
+  <link name="right_knee_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_knee.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_knee.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_knee" type="revolute">
+    <parent link="right_hip_pitch_link" />
+    <child link="right_knee_link" />
+    <origin xyz="0.041977 0 0" rpy="-3.1415853071729498 -5.2620032837646089e-12 1.0190992892276789" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.596976265574847" upper="1.5969762655747759" effort="0" velocity="0" />
+  </joint>
+  <link name="right_ankle_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_ankle.stl" scale="1 1 1" />
+      </geometry>
+      <material name="xgo_shell" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://xgoduck_description/meshes/right_ankle.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_ankle" type="revolute">
+    <parent link="right_knee_link" />
+    <child link="right_ankle_link" />
+    <origin xyz="0.042 0 -0.024" rpy="3.1415853071697932 0 -0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5969762655748203" upper="1.5969762655748025" effort="0" velocity="0" />
+  </joint>
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.018" length="0.016" />
+      </geometry>
+      <material name="virtual_sensor">
+        <color rgba="0.15 0.8 0.85 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lidar_mount" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <origin xyz="0 0 0.22" rpy="0 0 0" />
+  </joint>
+</robot>

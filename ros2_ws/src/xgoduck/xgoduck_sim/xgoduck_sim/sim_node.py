@@ -10,10 +10,11 @@ from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.clock import Clock as SchedulerClock, ClockType
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from rclpy.qos import QoSProfile, ReliabilityPolicy
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from rosgraph_msgs.msg import Clock
-from sensor_msgs.msg import JointState
-from tf2_ros import TransformBroadcaster
+from sensor_msgs.msg import JointState, LaserScan
+from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
+from visualization_msgs.msg import Marker, MarkerArray
 
 from .web import BrowserView
 from .velocity_command import VelocityCommand
@@ -41,6 +42,15 @@ class SimulationNode(Node):
             ParameterDescriptor(read_only=True, description="Prefix for odometry and robot TF frame IDs"),
         ).value
         self.frames = FrameProjection(prefix)
+        scene = self.declare_parameter(
+            "scene", "lab", ParameterDescriptor(read_only=True, description="lab obstacles or flat floor"),
+        ).value
+        self.publish_articulated_tf = self.declare_parameter(
+            "publish_articulated_tf", True,
+            ParameterDescriptor(read_only=True, description=(
+                "Publish body-link TF when running standalone; launch disables this "
+                "because robot_state_publisher owns articulated transforms")),
+        ).value
         scripts = repo / "robots/xgoduck/scripts"
         if not (scripts / "xgoduck_simulation.py").is_file():
             raise ValueError(f"repo_root must point to this repository: {repo}")
@@ -51,9 +61,22 @@ class SimulationNode(Node):
         self.clock = self.create_publisher(
             Clock, "/clock", QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.odometry = self.create_publisher(Odometry, "odom", 10)
+        self.scans = self.create_publisher(LaserScan, "scan", qos_profile_sensor_data)
+        self.scene_markers = self.create_publisher(
+            MarkerArray, "scene", QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.last_scan_step = -1
         self.tf = TransformBroadcaster(self, qos=10)
         try:
-            self.simulation = XgoSimulation()
+            self.simulation = XgoSimulation(scene=scene)
+            self.scan_ticks = round(1 / (self.simulation.scene.sensor["rate_hz"] * CONTROL_DT))
+            if self.publish_articulated_tf:
+                self.static_tf = StaticTransformBroadcaster(self)
+                mount = TransformStamped()
+                mount.header.frame_id, mount.child_frame_id = self.frames.frame("base_link"), self.frames.frame("lidar_link")
+                p = mount.transform.translation
+                p.x, p.y, p.z = self.simulation.scene.sensor["position_m"]
+                mount.transform.rotation.w = 1.
+                self.static_tf.sendTransform(mount)
             if web_enabled:
                 self.web = BrowserView(host, port)
             self.started = time.monotonic()
@@ -111,6 +134,10 @@ class SimulationNode(Node):
         self.odometry.publish(odom)
         transforms = []
         for value in projection["transforms"]:
+            if (not self.publish_articulated_tf
+                    and value["child"] not in (self.frames.frame("base_footprint"),
+                                               self.frames.frame("base_link"))):
+                continue
             transform = TransformStamped()
             transform.header.stamp = clock.clock
             transform.header.frame_id, transform.child_frame_id = value["parent"], value["child"]
@@ -119,6 +146,36 @@ class SimulationNode(Node):
             q.x, q.y, q.z, q.w = value["rotation_xyzw"]
             transforms.append(transform)
         self.tf.sendTransform(transforms)
+        from xgoduck_simulation import CONTROL_DT
+        step = round(state["time_s"] / CONTROL_DT)
+        if step % self.scan_ticks == 0 and step != self.last_scan_step:
+            self.publish_scene(state, clock.clock)
+            self.last_scan_step = step
+
+    def publish_scene(self, state, stamp):
+        sensor = self.simulation.scene.sensor
+        scan = LaserScan()
+        scan.header.stamp, scan.header.frame_id = stamp, self.frames.frame(sensor["frame"])
+        angles = self.simulation.scene.angles
+        scan.angle_min, scan.angle_max = float(angles[0]), float(angles[-1])
+        scan.angle_increment = float(angles[1] - angles[0])
+        scan.scan_time, scan.time_increment = 1./sensor["rate_hz"], 0.
+        scan.range_min, scan.range_max = sensor["range_min_m"], sensor["range_max_m"]
+        scan.ranges = self.simulation.scene.scan(self.simulation.data).tolist()
+        self.scans.publish(scan)
+        markers = MarkerArray()
+        for index, box in enumerate(state["scene_boxes"]):
+            marker = Marker()
+            marker.header.stamp, marker.header.frame_id = stamp, self.frames.frame("odom")
+            marker.ns, marker.id, marker.type, marker.action = "lab", index, Marker.CUBE, Marker.ADD
+            marker.text = box["name"]
+            p, q = marker.pose.position, marker.pose.orientation
+            p.x, p.y, p.z = box["position_m"]
+            q.x, q.y, q.z, q.w = box["orientation_xyzw"]
+            marker.scale.x, marker.scale.y, marker.scale.z = box["size_m"]
+            marker.color.r, marker.color.g, marker.color.b, marker.color.a = box["rgba"]
+            markers.markers.append(marker)
+        self.scene_markers.publish(markers)
 
     def tick(self):
         selection = self.commands.sample(

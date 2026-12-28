@@ -1,0 +1,131 @@
+{
+  "validated_at_utc": "2026-12-28T08:56:30.404078+00:00",
+  "unit_suite": {
+    "tests_run": 162,
+    "skipped": 5,
+    "failures": 0,
+    "tof_cases": 7,
+    "bridge_cases": 14
+  },
+  "blocked_http_ros_test": {
+    "passed": true,
+    "read_only": true,
+    "stale_clear_delay_after_first_valid_s": 0.19971914030611515,
+    "next_http_request_still_blocked": true,
+    "requests": [
+      [
+        "GET",
+        "/api/tof/status"
+      ],
+      [
+        "GET",
+        "/api/tof/status"
+      ],
+      [
+        "GET",
+        "/api/tof/status"
+      ]
+    ]
+  },
+  "isolated_physical_ros_check": {
+    "passed": true,
+    "read_only": true,
+    "unique_usable_frames": 15,
+    "invalid_images_checked": 8,
+    "valid_zone_counts": [
+      20,
+      24,
+      21,
+      24,
+      27,
+      26,
+      27,
+      23,
+      23,
+      24,
+      23,
+      24,
+      21,
+      27,
+      24
+    ],
+    "maximum_usable_http_roundtrip_ms": 133.07057693600655,
+    "range_encoding": "32FC1",
+    "invalid_value": "NaN",
+    "mask_encoding": "mono8",
+    "timestamp_is_estimated": true,
+    "physical_distance_accuracy_verified": false
+  },
+  "final_physical_ros_check": {
+    "passed": true,
+    "read_only": true,
+    "unique_usable_frames": 15,
+    "invalid_images_checked": 7,
+    "valid_zone_counts": [
+      23,
+      26,
+      23,
+      22,
+      22,
+      25,
+      22,
+      25,
+      26,
+      23,
+      24,
+      21,
+      25,
+      24,
+      23
+    ],
+    "maximum_usable_http_roundtrip_ms": 135.62556635588408,
+    "range_encoding": "32FC1",
+    "invalid_value": "NaN",
+    "mask_encoding": "mono8",
+    "timestamp_is_estimated": true,
+    "physical_distance_accuracy_verified": false
+  },
+  "final_robot_observation": {
+    "mode": "shadow",
+    "enabled": false,
+    "mcu_servo_writes": 4843,
+    "imu_ok": true
+  },
+  "gui": {
+    "native_rqt_image_view": true,
+    "isolated_grid_visually_checked": true,
+    "lab_viewer_started": true,
+    "final_viewer_subscription_count": 1,
+    "network_and_ipc_shared_with_bridge": true,
+    "host_desktop_captured": false,
+    "physical_camera_captured": false
+  },
+  "running_containers": [
+    "/xgoduck-bridge sha256:993998caff9aa5491f1b8c291c469a8a120ebde8dcf645f7e43442f299c634fb bridge shareable",
+    "/xgoduck-tof-viewer sha256:8b62c84b62543c3d5ccbba94fb299c16e48cb2b3e2f4cd884a503e22d18797c8 container:509fb4fd5905bfd4b6e36ff71efdb1aff7acfcc0fee0b3607be004dcb957b4d2 container:509fb4fd5905bfd4b6e36ff71efdb1aff7acfcc0fee0b3607be004dcb957b4d2"
+  ],
+  "motion_forwarding_enabled": false,
+  "calibrated_3d_projection_published": false,
+  "timestamp_method": "HTTP midpoint minus reported sensor age; estimated, not synchronized",
+  "distance_accuracy_verified": false,
+  "mounting_orientation_verified": false,
+  "source_sha256": {
+    "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/tof.py": "3be260bc8f7f5077806b951d245f4588e3992bb89d330397292609d94e016a0c",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/tof_node.py": "90ecc52019430bdd407866c0960a0c6d4ee3bc07f609f77e79957acbb1862066",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/validate_tof.py": "93b35b93d2c6173bf6965fd675224b39120a649fb591e5130611ebce31d8489e",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/client.py": "7028e7b3ab441dad7afc46276cdb2938546d98f7a99882875aef8651ab55660d",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/launch/runtime_bridge.launch.py": "3ed7d7085d39278773f987c10e669c44287211a024200a238366e946f13ff385",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/package.xml": "1a888809f329846e19870780d44ae01e00c618a5c0e7d0632041e3cdccd4f397",
+    "ros2_ws/src/xgoduck/xgoduck_bridge/setup.py": "92626ab51b27b974bd71d9f78974f01ae763b53f988b40a1ee9208e3476d8630",
+    "robots/xgoduck/scripts/run_ros2_bridge.sh": "97b5838f4bb6e5f2b0e4b4c142c03da79b9258b1060517e7608d004af4ec8123",
+    "robots/xgoduck/hardware/ros2/Dockerfile": "d6a82a113804fbbc10380389acb12dd5314a776281ae590f373e26eb134bd546",
+    "robots/xgoduck/hardware/ros2/desktop.Dockerfile": "e51996e49e4700b2fb293a11a199d9f372014a4fe6fe36bc3bc6fb200e6fef22",
+    "robots/xgoduck/hardware/ros2/desktop.Dockerfile.dockerignore": "27f8eb8e845cec69706c9322b65654b2b1d0c8a226bfa711f99b8b7df24c217d",
+    "tests/xgoduck/test_xgoduck_tof.py": "b8674cea870bf41ee82bb34eb447ef5ce3a68f757de0ba1333b4d27183dc59a5",
+    "tests/xgoduck/ros2/check_tof_watchdog.py": "948805afc0a007ffcbe3d778fc621bcbfdba7d198a344ca3c1282139adc68a34"
+  },
+  "documentation_build_passed": true,
+  "shell_syntax_passed": true,
+  "motion_commands_sent_by_tof_checks": 0,
+  "servo_counter_note": "MCU servo_writes is a cumulative runtime counter; it was not reset and is not an attribution of writes to this read-only integration."
+}

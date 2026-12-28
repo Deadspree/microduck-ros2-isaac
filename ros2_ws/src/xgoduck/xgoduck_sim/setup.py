@@ -19,5 +19,7 @@ setup(
         "validate_sim = xgoduck_sim.validate_sim:main",
         "validate_velocity = xgoduck_sim.validate_velocity:main",
         "validate_frames = xgoduck_sim.validate_frames:main",
+        "validate_description = xgoduck_sim.validate_description:main",
+        "validate_scan = xgoduck_sim.validate_scan:main",
     ]},
 )

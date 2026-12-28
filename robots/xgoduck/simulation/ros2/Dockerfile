@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-jazzy-geometry-msgs ros-jazzy-rcl-interfaces \
     ros-jazzy-nav-msgs ros-jazzy-tf2-ros ros-jazzy-tf2-ros-py \
     ros-jazzy-tf2-msgs ros-jazzy-tf2-tools graphviz \
+    ros-jazzy-robot-state-publisher ros-jazzy-urdf ros-jazzy-visualization-msgs \
     libegl1 libegl-mesa0 libgl1-mesa-dri libgl1 \
     && rm -rf /var/lib/apt/lists/*
 RUN python3 -m venv --system-site-packages /opt/xgoduck_env
@@ -16,8 +17,14 @@ RUN pip install --no-cache-dir \
     scipy==1.17.0 colorama==0.4.6 pillow==13.0.0
 
 COPY ros2_ws/src/xgoduck/xgoduck_sim /opt/xgoduck_ws/src/xgoduck_sim
+COPY ros2_ws/src/xgoduck/xgoduck_description /opt/xgoduck_ws/src/xgoduck_description
+COPY robots/xgoduck/sources.lock.json /opt/xgoduck_inputs/robots/xgoduck/sources.lock.json
+COPY robots/xgoduck/simulation/mujoco/lab_scene.json /opt/xgoduck_inputs/robots/xgoduck/simulation/mujoco/lab_scene.json
+COPY reference/xgoduck/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/ /opt/xgoduck_inputs/reference/xgoduck/xgoduck_rl/src/mjlab_microduck/robot/xgoduck/
+COPY reference/xgoduck/xgoduck_rl/LICENSE /opt/xgoduck_inputs/reference/xgoduck/xgoduck_rl/LICENSE
 WORKDIR /opt/xgoduck_ws
-RUN . /opt/ros/jazzy/setup.sh && python -m colcon build --packages-select xgoduck_sim
+RUN . /opt/ros/jazzy/setup.sh && python -m colcon build --packages-up-to xgoduck_sim \
+    --cmake-args -DXGODUCK_REPO_ROOT=/opt/xgoduck_inputs
 
 ENV MUJOCO_GL=egl \
     __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json \

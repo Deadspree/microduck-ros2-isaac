@@ -104,6 +104,10 @@ const xgoduckSidebar: DefaultTheme.SidebarItem[] = [{
     { text: 'ROS 2 lesson 1: observe over SSH', link: '/xgoduck/ros_learn/ros2-milestone1' },
     { text: 'ROS 2 lesson 2: command velocity', link: '/xgoduck/ros_learn/ros2-milestone2' },
     { text: 'ROS 2 lesson 3: odometry and TF', link: '/xgoduck/ros_learn/ros2-milestone3' },
+    { text: 'ROS 2 lesson 4: robot model in RViz', link: '/xgoduck/ros_learn/ros2-milestone4' },
+    { text: 'ROS 2 lesson 5: obstacles and LiDAR', link: '/xgoduck/ros_learn/ros2-milestone5' },
+    { text: 'Physical robot: read-only ROS bridge', link: '/xgoduck/physical-bridge' },
+    { text: 'Physical ToF: live grid and validity', link: '/xgoduck/tof-sensor' },
     { text: 'Physical connection and navigation', link: '/xgoduck/navigation' }
   ]
 }]

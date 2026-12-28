@@ -4,6 +4,8 @@ import time
 
 from geometry_msgs.msg import Twist
 import rclpy
+from rcl_interfaces.msg import ParameterDescriptor
+from rclpy.clock import Clock, ClockType
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import String
@@ -15,12 +17,16 @@ class XgoDuckBridge(Node):
     def __init__(self):
         super().__init__("xgoduck_bridge")
         # Parameters are startup-only: changing a ROS parameter cannot arm this adapter.
-        self.declare_parameter("robot_url", "")
-        self.declare_parameter("enable_motion", False)
-        self.declare_parameter("command_timeout_s", 0.3)
+        self.declare_parameter("robot_url", "", ParameterDescriptor(read_only=True))
+        motion = self.declare_parameter("enable_motion", False, ParameterDescriptor(read_only=True)).value is True
+        self.declare_parameter("command_timeout_s", 0.3, ParameterDescriptor(read_only=True))
+        timeout = self.declare_parameter(
+            "http_timeout_s", .15 if motion else 1.0,
+            ParameterDescriptor(read_only=True, description="Read-only requests allow up to 2 s; motion up to 0.25 s"),
+        ).value
         self.client = RuntimeClient(
             self.get_parameter("robot_url").value,
-            allow_motion=self.get_parameter("enable_motion").value is True,
+            timeout=timeout, allow_motion=motion,
         )
         self.gate = VelocityGate(self.get_parameter("command_timeout_s").value)
         self.forwarded = False
@@ -29,7 +35,8 @@ class XgoDuckBridge(Node):
         self.bridge_pub = self.create_publisher(String, "xgoduck/bridge_status", 1)
         # Keep physical commands isolated from the simulation's /cmd_vel.
         self.create_subscription(Twist, "xgoduck/cmd_vel", self.on_velocity, 1)
-        self.create_timer(0.1, self.tick)
+        self.scheduler = Clock(clock_type=ClockType.STEADY_TIME)
+        self.create_timer(.1 if motion else .5, self.tick, clock=self.scheduler)
         self.get_logger().info(
             f"XGO Duck: {self.client.url}; motion forwarding={self.client.allow_motion}"
         )
@@ -72,8 +79,10 @@ class XgoDuckBridge(Node):
             "problem": problem,
         })))
         if problem != self.last_problem:
-            if problem:
+            if problem and (not connected or self.client.allow_motion):
                 self.get_logger().warning(problem)
+            elif problem:
+                self.get_logger().info("Read-only connection; motion unavailable: " + problem)
             else:
                 self.get_logger().info("Runtime ready")
             self.last_problem = problem

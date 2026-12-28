@@ -13,12 +13,13 @@ from run_xgoduck_baseline import (
     CONTROL_DT, DT, LEGACY, POLICY, CommandDelay, fetch_sources,
     load_vendor, make_motor_controller, prepare_scene,
 )
+from xgoduck_scene import LabScene, prepare_lab
 
 
 class XgoSimulation:
     """Run the vendor walking policy with planar commands, one control tick at a time."""
 
-    def __init__(self):
+    def __init__(self, scene="flat"):
         fetch_sources(offline=True)
         self.core = load_vendor("rl_core")
         self.policy = load_vendor("policy").Policy()
@@ -30,10 +31,12 @@ class XgoSimulation:
             raise ValueError("Walking policy joint order differs from XGO model")
         self.home = np.deg2rad(self.policy.home_deg).astype(np.float64)
         with tempfile.TemporaryDirectory() as directory:
-            scene = Path(directory) / "xgoduck.xml"
-            prepare_scene(scene, .5)
-            self.model = mujoco.MjModel.from_xml_path(str(scene))
+            scene_file = Path(directory) / "xgoduck.xml"
+            prepare_scene(scene_file, .5)
+            config = prepare_lab(scene_file, scene)
+            self.model = mujoco.MjModel.from_xml_path(str(scene_file))
         self.data = mujoco.MjData(self.model)
+        self.scene = LabScene(self.model, config, scene)
         joints = [self.model.joint(name).id for name in LEGACY]
         passive = [self.model.joint(f"passive_{name}_backlash").id for name in LEGACY]
         self.qaddr = self.model.jnt_qposadr[joints]
@@ -48,6 +51,8 @@ class XgoSimulation:
         joint_by_body = {int(self.model.jnt_bodyid[joint]): name for joint, name in zip(joints, LEGACY)}
         self.body_layout = []
         for body in range(1, self.model.nbody):
+            if body != self.root_body and body not in joint_by_body:
+                continue  # Environment mocap bodies are not robot links.
             parent = int(self.model.body_parentid[body])
             joint = joint_by_body.get(body)
             if body != self.root_body and joint is None:
@@ -65,6 +70,7 @@ class XgoSimulation:
         )
         self.data.qpos[:] = initial_pose
         self.data.qvel[:] = 0.
+        self.scene.update(self.data, 0.)
         mujoco.mj_forward(self.model, self.data)
         self.controller.reset(self.data.qpos)
         self.controller.last_ts = -DT
@@ -94,6 +100,9 @@ class XgoSimulation:
             "planar_speed_m_s": float(np.linalg.norm(self.data.qvel[:2])),
             "tilt_deg": math.degrees(math.acos(float(np.clip(rotation[2, 2], -1., 1.)))),
             "fallen": self.fallen,
+            "scene": self.scene.mode,
+            "sensor_pose": self.scene.sensor_pose(self.data),
+            "scene_boxes": self.scene.boxes(self.data),
             "bodies": [
                 {"name": name, "parent": parent, "joint": joint,
                  "position_m": self.data.xpos[body].tolist(),
@@ -121,9 +130,11 @@ class XgoSimulation:
         )
         target = self.home + action
         for _ in range(round(CONTROL_DT / DT)):
+            self.scene.update(self.data, self.data.time)
             self.controller.q_target = self.delay.step(target)
             self.controller.update()
             mujoco.mj_step(self.model, self.data)
+        self.scene.update(self.data, self.data.time)
         mujoco.mj_forward(self.model, self.data)
         state = self.snapshot()
         finite = np.isfinite(self.data.qpos).all() and np.isfinite(self.data.qvel).all()
@@ -148,7 +159,7 @@ class XgoSimulation:
         camera.distance = .65
         camera.lookat[:] = self.data.body("trunk_base").xpos
         option = mujoco.MjvOption()
-        option.geomgroup[3:] = 0
+        option.geomgroup[3] = 0
         option.sitegroup[:] = 0
         self.renderer.update_scene(self.data, camera=camera, scene_option=option)
         output = BytesIO()

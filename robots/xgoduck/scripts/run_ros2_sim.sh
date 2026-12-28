@@ -6,6 +6,7 @@ image=xgoduck-ros2:sim
 container=xgoduck-sim
 case "${1:-help}" in
     build)
+        python3 "$project_dir/robots/xgoduck/scripts/fetch_xgoduck.py" --check
         docker build -t "$image" \
             -f "$project_dir/robots/xgoduck/simulation/ros2/Dockerfile" "$project_dir"
         ;;
@@ -131,10 +132,20 @@ PY
         exec docker exec "$container" /bin/bash /xgoduck_entrypoint.sh \
             ros2 run xgoduck_sim validate_frames "$@"
         ;;
+    check-description)
+        shift
+        exec docker exec "$container" /bin/bash /xgoduck_entrypoint.sh \
+            ros2 run xgoduck_sim validate_description "$@"
+        ;;
+    check-scan)
+        shift
+        exec docker exec "$container" /bin/bash /xgoduck_entrypoint.sh \
+            ros2 run xgoduck_sim validate_scan "$@"
+        ;;
     stop)
         exec docker stop -t 10 "$container"
         ;;
     *)
-        echo 'Usage: bash robots/xgoduck/scripts/run_ros2_sim.sh {build|start|desktop-build|desktop-start|local-start|shell|rviz|graph|check|check-motion|check-frames|stop}'
+        echo 'Usage: bash robots/xgoduck/scripts/run_ros2_sim.sh {build|start|desktop-build|desktop-start|local-start|shell|rviz|graph|check|check-motion|check-frames|check-description|check-scan|stop}'
         ;;
 esac

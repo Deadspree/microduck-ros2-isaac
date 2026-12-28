@@ -79,11 +79,13 @@ class FrameCheck:
         ros_time = Time(nanoseconds=stamp, clock_type=ClockType.ROS_TIME)
         deadline = time.monotonic() + 3.
         while True:
-            ready = (stamp in self.odometry and stamp in self.transforms
+            ready = (stamp in self.odometry and len(self.transforms.get(stamp, {})) == 16
                      and stamp in self.joint_stamps)
             if ready:
                 try:
-                    self.buffer.lookup_transform(self.frame("odom"), self.frame("base_link"), ros_time)
+                    for body in state["bodies"]:
+                        child = "base_link" if body["joint"] is None else body["joint"] + "_link"
+                        self.buffer.lookup_transform(self.frame("odom"), self.frame(child), ros_time)
                     break
                 except TransformException:
                     pass
@@ -188,8 +190,8 @@ class FrameCheck:
         common = set(self.odometry) & set(self.transforms) & self.joint_stamps & self.clock_stamps
         if len(common) < 25:
             raise RuntimeError("Too few clock/joint/odometry/TF stamps matched")
-        if self.node.count_publishers("/tf") != 1:
-            raise RuntimeError("The isolated simulation must have exactly one TF publisher")
+        if self.node.count_publishers("/tf") != 2:
+            raise RuntimeError("Expected separate simulation-base and robot-description TF publishers")
         return {
             "passed": True, "odometry_topic": "/sim/xgoduck/odom", "source": "mujoco_ground_truth",
             "frame_prefix": self.prefix, "transforms_per_tick": 16,

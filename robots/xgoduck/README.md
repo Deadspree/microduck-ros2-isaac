@@ -5,6 +5,10 @@
 · [ROS 2 lesson 1 over SSH](../../docs/xgoduck/ros_learn/ros2-milestone1.md)
 · [ROS 2 velocity commands](../../docs/xgoduck/ros_learn/ros2-milestone2.md)
 · [ROS 2 odometry and TF](../../docs/xgoduck/ros_learn/ros2-milestone3.md)
+· [ROS 2 robot model in RViz](../../docs/xgoduck/ros_learn/ros2-milestone4.md)
+· [ROS 2 obstacles and LiDAR](../../docs/xgoduck/ros_learn/ros2-milestone5.md)
+· [Physical ROS connection](../../docs/xgoduck/physical-bridge.md)
+· [Real ToF ROS grid](../../docs/xgoduck/tof-sensor.md)
 · [Native RViz/rqt desktop](../../docs/xgoduck/ros_learn/native-gui.md)
 
 This robot uses Luwu Dynamics' XGO mechanics, HLS1910 actuator parameters and
@@ -15,8 +19,8 @@ released ONNX policies. Its configuration is independent of MicroDuck.
 | CPU MuJoCo | Walking/balance, get-up, sit/stand, kick, roll and roller policy demos |
 | Beak | Hardware motor ID 34; absent from the supplied 14-actuator simulation model |
 | Isaac Sim / Isaac Lab | No XGO port implemented yet |
-| Physical ROS 2 bridge | Experimental HTTP runtime adapter; read-only by default, not hardware-validated |
-| ROS 2 simulation | Velocity commands, watchdog, joint states, ground-truth odometry, TF, simulation clock and SSH browser viewer |
+| Physical ROS 2 bridge | Live read-only HTTP/ROS status validated; physical velocity forwarding remains unvalidated |
+| ROS 2 simulation | Velocity commands, watchdog, ground-truth odometry, robot model, lab obstacles, ideal LiDAR, body contacts and native RViz |
 | Autonomous navigation | Planned; perception, localization and Nav2 integration are not implemented |
 
 Run these commands from the **repository root**:

@@ -169,10 +169,12 @@ by these body frames.
 
 The frame conventions follow the tree structure in
 [REP 105](https://raw.githubusercontent.com/ros-infrastructure/rep/master/rep-0105.rst).
-Each child has one parent. Our simulation node owns all 16 dynamic transforms:
-two base transforms and 14 articulated-body transforms. Do not start another
-publisher for those same child frames. We publish actual MJCF body transforms;
-there is no `robot_state_publisher` or XGO URDF in this milestone.
+Each child has one parent and one TF owner. The original milestone 3 simulation
+published all 16 transforms directly. With [lesson 4](ros2-milestone4.md)
+installed, the launch file assigns the two base transforms to the simulator and
+the 14 articulated transforms to robot_state_publisher using an XGO URDF and
+measured joint states. The tree and ground-truth validation remain the same;
+do not start another publisher for those same child frames.
 
 ## 5. Watch frames while moving
 
@@ -180,8 +182,8 @@ In native RViz, enable **XGO frames** and **Ground truth planar odometry** in th
 Displays panel. The fixed frame should be `xgoduck/odom`. Select **Move Camera**
 in the toolbar, then left-drag to orbit and scroll to zoom. Expand **XGO frames**
 to enable frame names if useful. The axes describe body/link orientation; the
-cyan arrows show odometry history. The complete robot meshes are not part of
-this RViz configuration yet.
+cyan arrows show odometry history. The updated configuration also includes the
+**XGO robot** mesh display introduced in [lesson 4](ros2-milestone4.md).
 
 <details>
 <summary>Optional browser frame/path view</summary>
@@ -249,8 +251,8 @@ validators one at a time because each creates its own command publisher.
 ## 7. Optional RViz configuration
 
 `xgoduck_sim/rviz/frames.rviz` is installed with the package. It displays a floor
-grid, TF axes and odometry arrows with fixed frame `xgoduck/odom`. It does not
-provide a mesh-based RobotModel; the existing MuJoCo camera shows the geometry.
+grid, TF axes and odometry arrows with fixed frame `xgoduck/odom`. Lesson 4 adds
+the mesh-based RobotModel to that same configuration.
 
 In a desktop ROS environment with RViz installed and access to this simulation's
 ROS graph, the configuration can be opened with:
@@ -277,6 +279,6 @@ The original headless image retains the browser workflow for optional testing.
   the simulated robot moves.
 
 The `xgoduck_sim/` Python paths are inside `ros2_ws/src/xgoduck/xgoduck_sim/`.
-This milestone establishes a usable local coordinate system. Mapping,
-sensor-based localization, obstacle observations and autonomous navigation still
-need their own implementation and validation.
+This milestone establishes a usable local coordinate system. Lesson 5 now adds
+simulated obstacle observations. Mapping, sensor-based localization and
+autonomous navigation still need their own implementation and validation.

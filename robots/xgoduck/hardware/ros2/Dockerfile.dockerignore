@@ -1,0 +1,13 @@
+**
+!ros2_ws/
+!ros2_ws/src/
+!ros2_ws/src/xgoduck/
+!ros2_ws/src/xgoduck/xgoduck_bridge/
+!ros2_ws/src/xgoduck/xgoduck_bridge/**
+!robots/
+!robots/xgoduck/
+!robots/xgoduck/hardware/
+!robots/xgoduck/hardware/ros2/
+!robots/xgoduck/hardware/ros2/entrypoint.sh
+**/__pycache__/
+**/*.pyc

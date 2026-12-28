@@ -1,0 +1,96 @@
+{
+  "validated_at_utc": "2026-12-28T06:37:10.652663+00:00",
+  "unit_suite": {
+    "tests_run": 148,
+    "skipped": 5,
+    "failures": 0,
+    "focused_description_tests": 3,
+    "random_kinematic_configurations": 30
+  },
+  "live_motion_tf2_check": {
+    "passed": true,
+    "odometry_topic": "/sim/xgoduck/odom",
+    "source": "mujoco_ground_truth",
+    "frame_prefix": "xgoduck",
+    "transforms_per_tick": 16,
+    "checked_snapshots": 118,
+    "tf2_body_pose_lookups": 1770,
+    "matching_clock_joint_odom_tf_stamps": 494,
+    "maximum_position_error_m": 5.3258836121866415e-12,
+    "maximum_quaternion_error": 3.9064228040273385e-11,
+    "maximum_child_frame_linear_velocity_error_m_s": 3.925231146709438e-17,
+    "forward_progress_m": 0.25049974513656725,
+    "arc_heading_change_rad": 0.5579126255623549,
+    "final_planar_speed_m_s": 0.002299321149559724,
+    "final_simulation_time_s": 71.54000000000742,
+    "fallen": false
+  },
+  "native_description_check": {
+    "passed": true,
+    "read_only": true,
+    "checked_joint_samples": 50,
+    "visual_meshes_resolved": 15,
+    "links": 15,
+    "effective_joints": 14,
+    "tf_publishers": 2,
+    "tf_owners": {
+      "xgoduck/base_footprint": "mujoco_sim",
+      "xgoduck/base_link": "mujoco_sim",
+      "xgoduck/head_pitch_link": "robot_state_publisher",
+      "xgoduck/head_roll_link": "robot_state_publisher",
+      "xgoduck/head_yaw_link": "robot_state_publisher",
+      "xgoduck/left_ankle_link": "robot_state_publisher",
+      "xgoduck/left_hip_pitch_link": "robot_state_publisher",
+      "xgoduck/left_hip_roll_link": "robot_state_publisher",
+      "xgoduck/left_hip_yaw_link": "robot_state_publisher",
+      "xgoduck/left_knee_link": "robot_state_publisher",
+      "xgoduck/neck_pitch_link": "robot_state_publisher",
+      "xgoduck/right_ankle_link": "robot_state_publisher",
+      "xgoduck/right_hip_pitch_link": "robot_state_publisher",
+      "xgoduck/right_hip_roll_link": "robot_state_publisher",
+      "xgoduck/right_hip_yaw_link": "robot_state_publisher",
+      "xgoduck/right_knee_link": "robot_state_publisher"
+    },
+    "duplicate_tf_children": [],
+    "ownership_evidence": "disjoint TF message groups and live publisher graph",
+    "maximum_relative_position_error_m": 0.0,
+    "maximum_relative_quaternion_error": 7.447602459741819e-16
+  },
+  "gui": {
+    "isolated_rviz_capture_visually_checked": true,
+    "opengl_version": "4.5",
+    "local_lab_display": ":0",
+    "local_container_description_check_passed": true,
+    "http_enabled": false,
+    "published_ports": {},
+    "host_desktop_captured": false
+  },
+  "final_images": {
+    "simulation": "sha256:1c3f6f840d8a927bc9c875fa2bd1e4d0edbb6f07d75a4eab8b9dd9ad6b35547d",
+    "desktop": "sha256:84049343f3c10dfdec0be1fabf3b84d933632468ad836e4c7495d06429575550"
+  },
+  "source_sha256": {
+    "robots/xgoduck/scripts/run_ros2_sim.sh": "da0cc59e12155083587f3b64378182170c8981088689eb589fb32bdb85db6287",
+    "robots/xgoduck/simulation/ros2/Dockerfile": "ccac6427163c96d83a23a2d5fe5ebb2ea8ad1b6a1e0077b734f7d088a8b00f1b",
+    "robots/xgoduck/simulation/ros2/Dockerfile.dockerignore": "b68c713718653df16df6cd59c2452e84d29f0143dd1ec72099f75e29fd341c6f",
+    "ros2_ws/src/xgoduck/xgoduck_description/CMakeLists.txt": "f875a56db2ed7371b3dd931759c80eabd901747a45b1fff179ff6a3aa7f8b92d",
+    "ros2_ws/src/xgoduck/xgoduck_description/NOTICE.md": "262d659dab3324ddd68ef80c5ce96c8a05866d041ddd28388637ba036637e188",
+    "ros2_ws/src/xgoduck/xgoduck_description/README.md": "2722cce42cfef8029fdc38b9c62a852acf1bda1074edf88b5b64cd9f9b8e43c8",
+    "ros2_ws/src/xgoduck/xgoduck_description/package.xml": "79788c182de92734a61565524aa0f157b875485df506b1030ad450d4cfc6b43d",
+    "ros2_ws/src/xgoduck/xgoduck_description/scripts/generate_description.py": "8ac17e177bfc452abbb3c4e1b369c18ce2997fecab3cf9ece17b8c794a530570",
+    "ros2_ws/src/xgoduck/xgoduck_description/urdf/xgoduck.urdf": "f15b4d9ed9b4b11b0e216800e43379a3492cf26ba1558b7fffc032251e5968b5",
+    "ros2_ws/src/xgoduck/xgoduck_sim/launch/mujoco_sim.launch.py": "1909b42172070295637324785a0e3733702b46266a89ef74fd1006b2cfc1baed",
+    "ros2_ws/src/xgoduck/xgoduck_sim/rviz/frames.rviz": "eebd15aac6acad7840b328d9db0170d8a2b547bec7e8548830a82121af38e5c4",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/description.py": "99afa63829df0df3259172269f07961b3b3199e6e9149fcac8056442885b9f63",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/sim_node.py": "a9b783b8188567e43c0480b3263acab27ae244fe61bb50f0b7a44b4e4ff694a9",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/validate_description.py": "107b3ba05491517b155e2c2f728510786ee6c249896fa815b88ac3307bdcddfd",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/validate_frames.py": "084d51ac7ddc51c80dc35ff52d9b6ddaa2e000f8a01d3beae14b3bd24dc86722",
+    "tests/xgoduck/test_xgoduck_description.py": "054c9a42284a7595d9bbd2ea30583c37f182ac6ca665b28687f40d681657a410"
+  },
+  "test_images": {
+    "/xgoduck-description-check": "sha256:8bdf46a6aa90e6ed2fbdec5ad0bc3a3520a0c58cee493bf01266e561d47a82f9",
+    "/xgoduck-description-gui": "sha256:74eec97d82b76065350099e79067455eaf0511b8a42b6f375fff88acd59e6d72"
+  },
+  "documentation_build_passed": true,
+  "shell_syntax_passed": true
+}

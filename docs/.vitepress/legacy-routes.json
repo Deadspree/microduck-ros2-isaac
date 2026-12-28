@@ -61,5 +61,6 @@
   "zh/reference/environment": "zh/microduck/reference/environment",
   "zh/concepts/architecture": "zh/microduck/concepts/architecture",
   "xgoduck/ros2-milestone1": "xgoduck/ros_learn/ros2-milestone1",
-  "xgoduck/ros2-milestone2": "xgoduck/ros_learn/ros2-milestone2"
+  "xgoduck/ros2-milestone2": "xgoduck/ros_learn/ros2-milestone2",
+  "xgoduck/ros_learn/physical-bridge": "xgoduck/physical-bridge"
 }

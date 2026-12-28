@@ -7,7 +7,8 @@ flashes firmware, or runs a policy on the PC.
 The implementation was checked against runtime commit
 [`6186a14`](https://github.com/LuwuDynamics/xgoduck_runtime_arduino/tree/6186a14d53d3c4631651c33c76942721df454c82).
 The installed runtime on your robot must be identified separately. Compatibility
-has not yet been verified on a physical robot.
+is checked separately. Read-only status requests have now succeeded on the
+user's robot; physical motion forwarding remains unvalidated.
 
 ## Discover the robot first
 
@@ -28,6 +29,24 @@ IDs, IMU readiness and battery information. Missing hardware information remains
 unknown; a successful HTTP connection does not establish that walking works.
 
 ## Build and read status in ROS 2
+
+On the current lab host, use the dedicated Jazzy container rather than installing
+ROS on the host. From the repository root:
+
+```bash
+bash robots/xgoduck/scripts/run_ros2_bridge.sh build
+bash robots/xgoduck/scripts/run_ros2_bridge.sh probe http://ROBOT_IP:9527
+bash robots/xgoduck/scripts/run_ros2_bridge.sh start http://ROBOT_IP:9527
+bash robots/xgoduck/scripts/run_ros2_bridge.sh shell
+```
+
+The helper launches read-only: it provides no motion-enable option. Inside that
+shell, use `ros2 topic echo /xgoduck/runtime_status` or `/xgoduck/bridge_status`.
+From a host terminal, `run_ros2_bridge.sh stop` stops the bridge container.
+The image is `xgoduck-ros2:bridge`, the container is `xgoduck-bridge`, and its
+ROS domain is 83. The simulation remains in its separate container/domain 82.
+No GUI or published Docker ports are needed. ROS uses wall time; polling uses a
+steady timer, so a paused simulation clock cannot suspend physical supervision.
 
 Use an existing ROS 2 Jazzy installation on the lab PC for initial commissioning.
 The robot continues to run its vendor runtime and does not need ROS installed.
@@ -54,9 +73,24 @@ ros2 topic echo /xgoduck/bridge_status
 | `xgoduck/bridge_status` | `std_msgs/msg/String` | Connection state, motion setting, readiness, neutral requirement and reason for blocking |
 | `xgoduck/cmd_vel` | `geometry_msgs/msg/Twist` | Optional physical travel command; ignored in read-only mode |
 
-Polling is nominally 10 Hz. A failed poll produces a bridge diagnostic; previously
+Read-only polling is nominally 2 Hz with a one-second HTTP timeout, accommodating
+measured Wi-Fi latency. Motion mode retains nominal 10 Hz polling and a default
+0.15-second HTTP timeout, capped at 0.25 seconds. The startup-only
+`http_timeout_s` parameter permits up to two seconds in read-only mode; such
+long timeouts are rejected for motion. Startup parameters are read-only in ROS.
+A failed poll produces a bridge diagnostic; previously
 published runtime status is no longer current. These status topics are diagnostic
 interfaces, not a replacement for timestamped sensor messages.
+
+`connected=true`, `motion_enabled=false` and `runtime_motion_ready=false` are
+expected when the runtime is in `shadow` mode with torque disabled. Do not arm
+the robot merely to remove that readiness message.
+
+## Real ToF images
+
+See the [physical ToF guide](../../../../docs/xgoduck/tof-sensor.md) for the
+range/validity topics, freshness checks and native viewer. New XGO
+documentation lives directly under `docs/xgoduck/`.
 
 ## Commission velocity forwarding
 

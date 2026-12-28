@@ -1,0 +1,123 @@
+{
+  "inspected_at_utc": "2026-12-28T08:05:25.261036+00:00",
+  "robot_ip": "10.0.2.39",
+  "camera": {
+    "detected_by_linux": true,
+    "card": "Depstech webcam MIC: Depstech w",
+    "driver": "uvcvideo",
+    "capture_device": "/dev/video0",
+    "metadata_device": "/dev/video1",
+    "frames_captured": false,
+    "dedicated_ros_image_topic": false
+  },
+  "other_video_devices": {
+    "/dev/video2": "Qualcomm Venus encoder",
+    "/dev/video3": "Qualcomm Venus decoder"
+  },
+  "tof_runtime_status": {
+    "enabled": false,
+    "available": false,
+    "front_distance_mm": null,
+    "valid_front_zones": 0,
+    "age_ms": null,
+    "frame_seq": null
+  },
+  "tof_physical_presence_confirmed": true,
+  "dedicated_ros_range_topic": false,
+  "active_i2c_scan_performed": false,
+  "sensor_configuration_changed": false,
+  "audio_light_inspected_at_utc": "2026-12-28T08:11:13.850551+00:00",
+  "microphone": {
+    "detected_by_alsa_and_pipewire": true,
+    "device": "Depstech webcam MIC",
+    "alsa_capture": "hw:CARD=MIC,DEV=0",
+    "recording_test_performed": false
+  },
+  "speaker_output": {
+    "detected_by_alsa_and_pipewire": true,
+    "device": "Generalplus Usb Audio Device",
+    "alsa_playback": "hw:CARD=Device,DEV=0",
+    "selected_default_sink": "Usb Audio Device Analog Stereo",
+    "playback_test_performed": false
+  },
+  "auxiliary_light": {
+    "vendor_control_implementation_found": true,
+    "webcam_usb_id": "0c45:636b",
+    "matches_supported_model": true,
+    "control": "device-specific V4L2 gain",
+    "observed_value": 0,
+    "vendor_interpreted_enabled": false,
+    "toggled": false,
+    "optical_operation_verified": false
+  },
+  "dedicated_ros_audio_or_light_interface": false,
+  "tof_runtime_status_source": "/api/status.obstacle_avoidance (initial forward-limiter summary)",
+  "dedicated_tof_api_followup": {
+    "observed_at_utc": "2026-12-28T08:28:43.841634+00:00",
+    "endpoint": "GET /api/tof/status",
+    "documented_model": "SparkFun VL53L5CX",
+    "documented_interface": "UNO Q Qwiic / STM32 Wire1",
+    "resolution": [
+      8,
+      8
+    ],
+    "configured_frequency_hz": 5,
+    "samples": 12,
+    "fresh_samples": 11,
+    "sequence_numbers": [
+      12384,
+      12721,
+      12722,
+      12724,
+      12726,
+      12728,
+      12730,
+      12731,
+      12734,
+      12736,
+      12737,
+      12738
+    ],
+    "valid_zone_counts": [
+      0,
+      25,
+      29,
+      26,
+      26,
+      26,
+      22,
+      26,
+      26,
+      25,
+      26,
+      26
+    ],
+    "last_sample": {
+      "state": "ranging",
+      "address": "0x29",
+      "device": "0xf0",
+      "revision": "0x2",
+      "resolution": [
+        8,
+        8
+      ],
+      "frequency_hz": 5,
+      "seq": 12738,
+      "sample_ms": 2531511,
+      "age_ms": 209,
+      "fresh": true,
+      "valid_zones": 26,
+      "min_mm": 1,
+      "max_mm": 856,
+      "center_mm": 856,
+      "errors": 0,
+      "error_message": "",
+      "avoidance_enabled": false
+    },
+    "forward_avoidance_enabled": false,
+    "sensor_restarted": false,
+    "configuration_changed": false,
+    "distance_accuracy_verified": false,
+    "mounting_orientation_verified": false
+  }
+}

@@ -119,6 +119,23 @@ class HttpTests(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             client.status()
 
+    def test_long_read_only_timeout_cannot_be_used_for_motion(self):
+        self.assertEqual(RuntimeClient("http://robot:9527", timeout=1.).timeout, 1.)
+        with self.assertRaises(ValueError):
+            RuntimeClient("http://robot:9527", timeout=1., allow_motion=True)
+        for timeout in (0., -1., float("nan"), 2.01):
+            with self.assertRaises(ValueError):
+                RuntimeClient("http://robot:9527", timeout=timeout)
+
+    def test_tof_endpoint_is_a_separate_get_only_request(self):
+        client = self.client({'state':'ranging'})
+        response = client.opener.open.return_value.__enter__.return_value
+        response.geturl.return_value = client.url + '/api/tof/status'
+        self.assertEqual(client.tof_status()['state'], 'ranging')
+        request = client.opener.open.call_args.args[0]
+        self.assertEqual(request.get_method(), 'GET')
+        self.assertIsNone(request.data)
+
 
 class NodeCycleTests(unittest.TestCase):
     """Check timer decisions with stub ROS interfaces, not a live ROS executor."""
@@ -127,7 +144,9 @@ class NodeCycleTests(unittest.TestCase):
         stubs = {
             "geometry_msgs": Mock(), "geometry_msgs.msg": SimpleNamespace(Twist=object),
             "rclpy": Mock(), "rclpy.node": SimpleNamespace(Node=object),
+            "rclpy.clock": SimpleNamespace(Clock=Mock(), ClockType=Mock()),
             "rclpy.executors": SimpleNamespace(ExternalShutdownException=RuntimeError),
+            "rcl_interfaces": Mock(), "rcl_interfaces.msg": SimpleNamespace(ParameterDescriptor=Mock()),
             "std_msgs": Mock(), "std_msgs.msg": SimpleNamespace(String=SimpleNamespace),
         }
         path = Path(__file__).resolve().parents[2] / "ros2_ws/src/xgoduck/xgoduck_bridge/xgoduck_bridge/node.py"

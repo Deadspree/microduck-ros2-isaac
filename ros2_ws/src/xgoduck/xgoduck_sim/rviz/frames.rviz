@@ -1,0 +1,69 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 24; 34; 43
+    Fixed Frame: xgoduck/odom
+    Frame Rate: 10
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 30
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/TF
+      Name: XGO frames
+      Enabled: true
+      Frames:
+        All Enabled: true
+      Marker Scale: 0.12
+      Show Axes: true
+      Show Arrows: true
+      Show Names: false
+    - Class: rviz_default_plugins/Odometry
+      Name: Ground truth planar odometry
+      Enabled: true
+      Topic:
+        Value: /sim/xgoduck/odom
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 10
+      Keep: 100
+      Position Tolerance: 0.01
+      Angle Tolerance: 0.05
+      Shape:
+        Value: Arrow
+        Color: 70; 200; 210
+        Alpha: 0.8
+        Shaft Length: 0.06
+        Shaft Radius: 0.002
+        Head Length: 0.025
+        Head Radius: 0.007
+        Axes Length: 0.08
+        Axes Radius: 0.003
+      Covariance:
+        Value: false
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 1.0
+      Pitch: 0.6
+      Yaw: 0.8
+      Target Frame: xgoduck/base_footprint
+Window Geometry:
+  Width: 1120
+  Height: 740

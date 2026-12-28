@@ -59,5 +59,7 @@
   "zh/reference/upstream-alignment": "zh/microduck/reference/upstream-alignment",
   "zh/reference/validation": "zh/microduck/reference/validation",
   "zh/reference/environment": "zh/microduck/reference/environment",
-  "zh/concepts/architecture": "zh/microduck/concepts/architecture"
+  "zh/concepts/architecture": "zh/microduck/concepts/architecture",
+  "xgoduck/ros2-milestone1": "xgoduck/ros_learn/ros2-milestone1",
+  "xgoduck/ros2-milestone2": "xgoduck/ros_learn/ros2-milestone2"
 }

@@ -33,7 +33,7 @@ class RepositoryLayoutTests(unittest.TestCase):
             expected = "xgoduck" if name.startswith("xgoduck") else "microduck"
             self.assertEqual(path.relative_to(ROOT/"ros2_ws/src").parts[0], expected)
         self.assertEqual(set(packages), {"microduck_description", "microduck_control_bridge",
-                                         "microduck_examples", "xgoduck_bridge"})
+                                         "microduck_examples", "xgoduck_bridge", "xgoduck_sim"})
 
     def test_legacy_documentation_routes_resolve_to_canonical_sources(self):
         routes = json.loads((ROOT/"docs/.vitepress/legacy-routes.json").read_text())

@@ -75,6 +75,44 @@ Software rendering requires the Mesa EGL vendor file at
 `/usr/share/glvnd/egl_vendor.d/50_mesa.json`. Headless JSON trials do not require
 rendering. Videos are silent 25 fps recordings of the simulated states.
 
+## View results over SSH
+
+Development runs on the lab machine through SSH. Keep simulation and rendering
+on that machine and view results in a browser on your own computer. The ROS 2
+learning milestones must support this arrangement without requiring a desktop
+session or local ROS installation.
+
+For existing recordings, run this command on the lab machine from the repository
+root:
+
+```bash
+python3 -m http.server 8800 --bind 127.0.0.1 --directory .
+```
+
+In a terminal on your own computer, reach the lab machine through the jump server:
+
+```bash
+ssh -J lab-jump -N -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:8800:127.0.0.1:8800 minh@10.0.1.204
+```
+
+Enter the lab machine's password when prompted and keep this local terminal open.
+The `lab-jump` alias uses your existing authentication. Run the tunnel command on
+your own computer, outside both remote shells.
+
+Open `http://localhost:8800/work/xgoduck/behaviors/gallery.html` in your local
+browser after generating the behavior gallery, or browse
+`http://localhost:8800/work/xgoduck/` for available videos and plots. The server
+binds to the lab machine's loopback address; access travels through SSH. Stop the
+server and tunnel with Ctrl+C when finished.
+
+This serves recorded results. For a live browser camera and ROS joint-state
+messages, follow [ROS 2 lesson 1 over SSH](ros_learn/ros2-milestone1.md). Its viewer uses
+port 8765 and has camera controls. [Lesson 2](ros_learn/ros2-milestone2.md) adds velocity
+commands and command-timeout experiments.
+[Lesson 3](ros_learn/ros2-milestone3.md) adds ground-truth odometry, TF and a browser
+view of the frame tree and recent path.
+
 ## Evaluate and plot
 
 ```bash

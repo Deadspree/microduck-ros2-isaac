@@ -100,6 +100,10 @@ const xgoduckSidebar: DefaultTheme.SidebarItem[] = [{
     { text: 'Overview and model scope', link: '/xgoduck/' },
     { text: 'CPU walking baseline', link: '/xgoduck/simulation' },
     { text: 'Behavior policies and demos', link: '/xgoduck/behaviors' },
+    { text: 'Native RViz and rqt desktop', link: '/xgoduck/ros_learn/native-gui' },
+    { text: 'ROS 2 lesson 1: observe over SSH', link: '/xgoduck/ros_learn/ros2-milestone1' },
+    { text: 'ROS 2 lesson 2: command velocity', link: '/xgoduck/ros_learn/ros2-milestone2' },
+    { text: 'ROS 2 lesson 3: odometry and TF', link: '/xgoduck/ros_learn/ros2-milestone3' },
     { text: 'Physical connection and navigation', link: '/xgoduck/navigation' }
   ]
 }]

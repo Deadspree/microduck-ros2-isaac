@@ -1,0 +1,21 @@
+{
+  "server_local_vnc_auth_and_capture_s": 0.26207070564851165,
+  "measurement_scope": "lab localhost only, excludes the Mac and SSH jump-server route",
+  "desktop_pixels": [
+    1280,
+    900
+  ],
+  "rviz_target_fps": 10,
+  "updated_at_utc": "2026-12-28T03:09:53.565299+00:00",
+  "desktop_runs_detached": true,
+  "gui_helpers_run_detached": true,
+  "vnc_input_eagerly": true,
+  "vnc_idle_naps": false,
+  "vnc_bog_backoff": false,
+  "physics_and_policy_rates_changed": false,
+  "source_sha256": {
+    "robots/xgoduck/scripts/run_ros2_sim.sh": "11b695c8e31446fd205e0efdc7af9007a6f0ff0be4eafdca02ce0635920a460a",
+    "robots/xgoduck/simulation/ros2/desktop_entrypoint.sh": "e1e8b8aadc0d9966218292855370186e0ac7f68811b97925f7d672a93525d68a",
+    "ros2_ws/src/xgoduck/xgoduck_sim/rviz/frames.rviz": "29d97dfe6ea91228961047bb9933fbff6b66ddc610f1885e2f02c0b46fc1f46e"
+  }
+}

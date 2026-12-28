@@ -1,0 +1,365 @@
+{
+  "validated_at_utc": "2026-12-27T07:24:31.284369+00:00",
+  "velocity_check": {
+    "passed": true,
+    "command_topic": "/sim/xgoduck/cmd_vel",
+    "forward_progress_m": 0.24573321431066003,
+    "explicit_stop_drift_m": 0.020476495693083404,
+    "explicit_stop_final_speed_m_s": 0.0056679370556985435,
+    "arc_heading_change_rad": 0.607023055848925,
+    "configured_timeout_wall_s": 0.5,
+    "publisher_removal_to_timeout_wall_s": 0.4989215610548854,
+    "timeout_stop_drift_m": 0.01358851167083988,
+    "timeout_stop_final_speed_m_s": 0.006311964046941093,
+    "speed_limits_checked": true,
+    "unsupported_axes_checked": true,
+    "final_sim_time_s": 34.219999999999054,
+    "fallen": false,
+    "observation_source": "MuJoCo ground truth via HTTP; no ROS odometry is fabricated",
+    "phases": {
+      "start": {
+        "time_s": 14.220000000000823,
+        "root_xyz_m": [
+          0.02943407673216862,
+          -0.005565650555206383,
+          0.13681757840022274
+        ],
+        "root_yaw_rad": -0.07231294233077581,
+        "planar_speed_m_s": 0.005439748179264321,
+        "command": {
+          "state": "stopped",
+          "requested": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 0.04437876585870981,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 15,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "forward": {
+        "time_s": 17.240000000000855,
+        "root_xyz_m": [
+          0.2725560464415415,
+          -0.05050174133581366,
+          0.14121525983665584
+        ],
+        "root_yaw_rad": -0.13593840711073055,
+        "planar_speed_m_s": 0.13794085000957335,
+        "command": {
+          "state": "active",
+          "requested": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 0.10045583080500364,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 53,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "explicit_stop": {
+        "time_s": 20.28000000000025,
+        "root_xyz_m": [
+          0.29050622134567355,
+          -0.0406489195684248,
+          0.13740262513259424
+        ],
+        "root_yaw_rad": -0.12354698646061607,
+        "planar_speed_m_s": 0.0056679370556985435,
+        "command": {
+          "state": "stopped",
+          "requested": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 0.07715977216139436,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 92,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "arc": {
+        "time_s": 23.319999999999645,
+        "root_xyz_m": [
+          0.5379466072166283,
+          -0.021303719233552936,
+          0.14139003116899654
+        ],
+        "root_yaw_rad": 0.48347606938830895,
+        "planar_speed_m_s": 0.1562841795316169,
+        "command": {
+          "state": "active",
+          "requested": [
+            0.1,
+            0.0,
+            0.3
+          ],
+          "applied": [
+            0.1,
+            0.0,
+            0.3
+          ],
+          "age_wall_s": 0.018306102138012648,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 131,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "timeout": {
+        "time_s": 27.25999999999886,
+        "root_xyz_m": [
+          0.6851877187706803,
+          0.05878129223799694,
+          0.13979187271935212
+        ],
+        "root_yaw_rad": 0.5432065079226442,
+        "planar_speed_m_s": 0.18218984878361702,
+        "command": {
+          "state": "timed_out",
+          "requested": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 0.5024650203995407,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 174,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "timeout_settled": {
+        "time_s": 30.319999999998252,
+        "root_xyz_m": [
+          0.6987697693547049,
+          0.05836230373988733,
+          0.13714252319892975
+        ],
+        "root_yaw_rad": 0.5938148469737489,
+        "planar_speed_m_s": 0.006311964046941093,
+        "command": {
+          "state": "timed_out",
+          "requested": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 4.042453137226403,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 174,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "limited": {
+        "time_s": 31.159999999998085,
+        "root_xyz_m": [
+          0.7376042042894795,
+          0.0912717832578452,
+          0.14335594899005805
+        ],
+        "root_yaw_rad": 0.7518738416178689,
+        "planar_speed_m_s": 0.08534599224609235,
+        "command": {
+          "state": "active",
+          "requested": [
+            0.8,
+            0.0,
+            2.0
+          ],
+          "applied": [
+            0.1,
+            0.0,
+            0.3
+          ],
+          "age_wall_s": 0.006135857198387384,
+          "timeout_wall_s": 0.5,
+          "limited": true,
+          "reason": "Request limited to simulation speed bounds",
+          "accepted_count": 184,
+          "rejected_count": 0
+        },
+        "fallen": false
+      },
+      "invalid": {
+        "time_s": 32.17999999999801,
+        "root_xyz_m": [
+          0.7498011330422173,
+          0.09313123159124345,
+          0.1375287216567111
+        ],
+        "root_yaw_rad": 0.8456144387225702,
+        "planar_speed_m_s": 0.0004997703382370382,
+        "command": {
+          "state": "invalid",
+          "requested": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 0.05968532804399729,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Use forward linear.x >= 0 and angular.z; other axes must be zero",
+          "accepted_count": 184,
+          "rejected_count": 11
+        },
+        "fallen": false
+      },
+      "final": {
+        "time_s": 34.219999999999054,
+        "root_xyz_m": [
+          0.7530791584850882,
+          0.09228340396220558,
+          0.1370482812427926
+        ],
+        "root_yaw_rad": 0.8486907232706145,
+        "planar_speed_m_s": 0.00782789095838447,
+        "command": {
+          "state": "stopped",
+          "requested": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "applied": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "age_wall_s": 0.018916568718850613,
+          "timeout_wall_s": 0.5,
+          "limited": false,
+          "reason": "Valid command",
+          "accepted_count": 207,
+          "rejected_count": 12
+        },
+        "fallen": false
+      }
+    }
+  },
+  "observation_check": {
+    "passed": true,
+    "joint_messages": 147,
+    "clock_messages": 144,
+    "joint_count": 14,
+    "joint_names": [
+      "left_hip_yaw",
+      "left_hip_roll",
+      "left_hip_pitch",
+      "left_knee",
+      "left_ankle",
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll",
+      "right_hip_yaw",
+      "right_hip_roll",
+      "right_hip_pitch",
+      "right_knee",
+      "right_ankle"
+    ],
+    "first_stamp_ns": 9280000000,
+    "last_stamp_ns": 11300000000,
+    "matching_clock_stamps": 100,
+    "browser_frame_size": [
+      800,
+      600
+    ],
+    "browser_camera_change": true,
+    "sim_time_s": 12.200000000000507,
+    "realtime_factor": 0.7392689924013307,
+    "tilt_deg": 0.420759310718969,
+    "fallen": false
+  },
+  "image_id": "sha256:d5bc6f45f1c0cfdb25c28ad9000af477c443d6b0126720ad094a901cf5e4ade4",
+  "versions": [
+    "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "MuJoCo 3.10.0 NumPy 2.4.1 ONNXRuntime 1.24.4"
+  ],
+  "unit_tests": {
+    "run": 141,
+    "passed": 136,
+    "skipped": 5,
+    "failed": 0
+  },
+  "docs_build_passed": true,
+  "timeout_parameter_readonly_verified": true,
+  "policy_sha256": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+  "source_sha256": {
+    "robots/xgoduck/scripts/run_ros2_sim.sh": "396fcb49afb79ee64082ce015f3d0e1f427e7f9c67d2bf32188a4a08c3e40c7a",
+    "robots/xgoduck/scripts/run_xgoduck_baseline.py": "ee1f93a81bb66d006963cc797547866dedaf4f5fd8158d08ecca6e313843aa4b",
+    "robots/xgoduck/scripts/vendor_runtime.py": "de4a80b938f7fb87fd5627be348c6d40acd23e719c373ccf053d143b255b83cc",
+    "robots/xgoduck/scripts/xgoduck_contract.py": "18a62adb83539d69591ba04d0eb1685ccf220c7c858ecce8914de9e8c2929ab1",
+    "robots/xgoduck/scripts/xgoduck_simulation.py": "58bcb3bb82125f12dcb2e9380241a76b3157864422290d5882cd9b1dabb4724b",
+    "robots/xgoduck/simulation/ros2/Dockerfile": "73b1abd90144353ef9b114468443669b30b467077ada757d79f01e5fa1514626",
+    "robots/xgoduck/simulation/ros2/Dockerfile.dockerignore": "305c634c4af25c56a28f80c702b1729cc1843aef38146d33bf211a121367b049",
+    "robots/xgoduck/simulation/ros2/entrypoint.sh": "1b0ee7f5a977f95e02fd7ba888439562d651f61303da54f1e0312f45f0e02b48",
+    "robots/xgoduck/sources.lock.json": "cd20384591c8d9a65964b2ade4d1bf609f41dd3613c25df95e0cd51465806314",
+    "ros2_ws/src/xgoduck/xgoduck_sim/README.md": "1e83222645d2e439d95e57548921363782991975637f1addc0fa3b69f7cfa312",
+    "ros2_ws/src/xgoduck/xgoduck_sim/launch/mujoco_sim.launch.py": "bb08cfe7e8e5a3cbcf6a8f56c3447856c32aa89d4caf5680663ec717bd92bb33",
+    "ros2_ws/src/xgoduck/xgoduck_sim/package.xml": "29a8aa9aae6204986580c73d5557c60ae513a3e659d47da3c355db8f97d15a91",
+    "ros2_ws/src/xgoduck/xgoduck_sim/resource/xgoduck_sim": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ros2_ws/src/xgoduck/xgoduck_sim/setup.cfg": "6664d13cb1d66e1a20ffb4838bf7c9ec129e36a16d9ffc173490982f1a7c1cb5",
+    "ros2_ws/src/xgoduck/xgoduck_sim/setup.py": "8ccec65a7cc656658af8357ba3bd7bdd9d5dd3fac3ef8147f6a1331e75e9b08d",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/__init__.py": "793df87863e1572659deb6d0b658a756f168db031a71f7a79f4cba255ecf83c3",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/sim_node.py": "11a7f46ed1c2a558c903b49e696b4ed4d33d6c6eb2a89e63c3780860d969385b",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/validate_sim.py": "2f36bacae34a39370954f1ad26596dc68d1f329b82b1fe047a929971a147e6a6",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/validate_velocity.py": "071c47dc6ae43271bdbb33c989dc7dcf3c80e49c3adb515b6dbb24e691ad1042",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/velocity_command.py": "1b1875ef2d39eb2fcf6b662db004388223bb9ac6a2b41beae76111cf4236629c",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/viewer.html": "11f2438e24a19d2d7c6c6ea123706a0889ed0c32cb5b9199dae02710c195c15b",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/web.py": "f112401283a31aa51fb6dd21a3d0e093be7682aad4cf3e86e639d3bfd8e9ee0a",
+    "tests/xgoduck/test_xgoduck_ros2_sim.py": "2d8efd45adcd264c07f41fa3a569e23cdeb928f51cbdbea76c337cea0172eb97"
+  }
+}

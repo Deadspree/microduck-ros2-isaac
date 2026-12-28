@@ -1,0 +1,73 @@
+{
+  "validated_at_utc": "2026-12-27T06:23:06.290713+00:00",
+  "live_check": {
+    "passed": true,
+    "joint_messages": 148,
+    "clock_messages": 145,
+    "joint_count": 14,
+    "joint_names": [
+      "left_hip_yaw",
+      "left_hip_roll",
+      "left_hip_pitch",
+      "left_knee",
+      "left_ankle",
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll",
+      "right_hip_yaw",
+      "right_hip_roll",
+      "right_hip_pitch",
+      "right_knee",
+      "right_ankle"
+    ],
+    "first_stamp_ns": 5660000000,
+    "last_stamp_ns": 7680000000,
+    "matching_clock_stamps": 100,
+    "browser_frame_size": [
+      800,
+      600
+    ],
+    "browser_camera_change": true,
+    "sim_time_s": 8.599999999999945,
+    "realtime_factor": 0.737430334729073,
+    "tilt_deg": 0.24653601547600681,
+    "fallen": false
+  },
+  "image_id": "sha256:422ded73c6ddffa5022187582281b92c05e7a15ffa88715d08d635ffdbe01079",
+  "container": "xgoduck-sim",
+  "launch_file": "mujoco_sim.launch.py",
+  "executables": [
+    "xgoduck_sim",
+    "validate_sim"
+  ],
+  "unit_tests": {
+    "run": 134,
+    "passed": 129,
+    "skipped": 5,
+    "failed": 0
+  },
+  "docs_build_passed": true,
+  "source_sha256": {
+    "robots/xgoduck/scripts/run_ros2_sim.sh": "3b754d0a3558375794e2cb3c0b1ec483794505eeebd8c6d55bb43b2fe639e622",
+    "robots/xgoduck/scripts/run_xgoduck_baseline.py": "ee1f93a81bb66d006963cc797547866dedaf4f5fd8158d08ecca6e313843aa4b",
+    "robots/xgoduck/scripts/vendor_runtime.py": "de4a80b938f7fb87fd5627be348c6d40acd23e719c373ccf053d143b255b83cc",
+    "robots/xgoduck/scripts/xgoduck_contract.py": "18a62adb83539d69591ba04d0eb1685ccf220c7c858ecce8914de9e8c2929ab1",
+    "robots/xgoduck/scripts/xgoduck_simulation.py": "62120f6fb2a1199110181a850975a4fce9be850bbdad33321242465e5118915f",
+    "robots/xgoduck/simulation/ros2/Dockerfile": "ec119890e18f746d0242f01ff68d0aae512e2f909735170e80831f41411991c0",
+    "robots/xgoduck/simulation/ros2/Dockerfile.dockerignore": "305c634c4af25c56a28f80c702b1729cc1843aef38146d33bf211a121367b049",
+    "robots/xgoduck/simulation/ros2/entrypoint.sh": "1b0ee7f5a977f95e02fd7ba888439562d651f61303da54f1e0312f45f0e02b48",
+    "robots/xgoduck/sources.lock.json": "cd20384591c8d9a65964b2ade4d1bf609f41dd3613c25df95e0cd51465806314",
+    "ros2_ws/src/xgoduck/xgoduck_sim/README.md": "7c8b630ec95d2b3af1b6a51739e4a49f7162af1a9b7e157de74ff9ea7b90b561",
+    "ros2_ws/src/xgoduck/xgoduck_sim/launch/mujoco_sim.launch.py": "9123c0ff8c71047f1c79ed98e4f6259c99d5125b3aec13638f993e123ab9515e",
+    "ros2_ws/src/xgoduck/xgoduck_sim/package.xml": "5bc355dabea42705f430adc383e446dc11ffa3e248b89eb7d005ed3f1b6b3006",
+    "ros2_ws/src/xgoduck/xgoduck_sim/resource/xgoduck_sim": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ros2_ws/src/xgoduck/xgoduck_sim/setup.cfg": "6664d13cb1d66e1a20ffb4838bf7c9ec129e36a16d9ffc173490982f1a7c1cb5",
+    "ros2_ws/src/xgoduck/xgoduck_sim/setup.py": "08a2c02d1b4db381ad90fc467967013173b47f523a5e72aa4b93b49040de4324",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/__init__.py": "793df87863e1572659deb6d0b658a756f168db031a71f7a79f4cba255ecf83c3",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/sim_node.py": "0ee8aeed96acbda8b2e8cf9c111495396cc9b86a26fcb9ff5332171c35853b82",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/validate_sim.py": "2f36bacae34a39370954f1ad26596dc68d1f329b82b1fe047a929971a147e6a6",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/viewer.html": "964447953c14224c05f4988d3ddd7bfd976836f7723899d679ca0ed5a78b6f93",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/web.py": "f112401283a31aa51fb6dd21a3d0e093be7682aad4cf3e86e639d3bfd8e9ee0a"
+  }
+}

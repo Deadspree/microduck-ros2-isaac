@@ -41,6 +41,12 @@ There is one colcon workspace. Packages are grouped under `src/microduck/` and
 `src/xgoduck/`, while package and launch names remain unchanged. Do not copy or
 symlink the same package into both groups: colcon should discover it once.
 
+Use descriptive `snake_case` names for ROS files and executables. Name launch
+files after the simulator or application, such as `isaac_playground.launch.py`
+and `mujoco_sim.launch.py`, and node modules by role, such as `bridge_node.py`
+and `sim_node.py`. Keep lesson and milestone labels in documentation rather than
+ROS filenames, executable names or runtime identifiers.
+
 The MicroDuck bridge controls the Isaac playground; the XGO bridge adapts the
 physical vendor runtime. They have different protocols and command topics.
 

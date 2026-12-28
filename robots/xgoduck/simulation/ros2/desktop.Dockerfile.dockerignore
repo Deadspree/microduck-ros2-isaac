@@ -1,0 +1,6 @@
+**
+!robots/
+!robots/xgoduck/
+!robots/xgoduck/simulation/
+!robots/xgoduck/simulation/ros2/
+!robots/xgoduck/simulation/ros2/desktop_entrypoint.sh

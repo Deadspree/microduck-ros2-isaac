@@ -11,6 +11,15 @@ The [XGO CPU walking baseline](simulation.md) now provides hardware-free
 standing, walking, stopping and turning trials, with pinned XGO mechanics and
 released XGO weights. Turn-in-place tracking remains a known limitation.
 
+[ROS 2 lesson 1](ros_learn/ros2-milestone1.md) adds a standing simulation node, measured
+simulated joint states, a simulation clock and a live browser camera over SSH.
+It runs in an isolated Jazzy container and has no hardware command path.
+[ROS 2 lesson 2](ros_learn/ros2-milestone2.md) adds bounded velocity requests, a steady-clock
+command watchdog and live motion/stop checks. [Lesson 3](ros_learn/ros2-milestone3.md)
+publishes simulator-truth planar odometry and the articulated TF tree, with a
+browser frame view and TF2 validation. A sensor-based pose estimator, obstacle
+observations and navigation remain future work.
+
 The new `ros2_ws/src/xgoduck/xgoduck_bridge` package reads the vendor runtime over HTTP
 and optionally forwards bounded velocity commands. Its README contains discovery,
 build and commissioning instructions. Read-only probing also works without ROS.

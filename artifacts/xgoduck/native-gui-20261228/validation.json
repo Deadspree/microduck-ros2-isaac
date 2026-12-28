@@ -1,0 +1,36 @@
+{
+  "validated_at_utc": "2026-12-28T02:46:53.356594+00:00",
+  "desktop_image_id": "sha256:44d18111a8af8de1f7572e21938f8a764e971452d80aeceed2bee2de0b5a2fb8",
+  "native_ros_check": {
+    "passed": true,
+    "odometry_samples": 351,
+    "forward_displacement_m": 0.16807169788535686,
+    "speed_after_publisher_loss_m_s": 0.0019331192325790954,
+    "base_height_m": 0.1375124511449274,
+    "rviz_in_ros_graph": true,
+    "http_disabled": true
+  },
+  "vnc_authentication_passed": true,
+  "native_desktop_captured": true,
+  "rviz_global_status": "OK",
+  "opengl_version": "4.5",
+  "renderer": "Mesa llvmpipe",
+  "rqt_graph_launched": true,
+  "host_vnc_binding": "127.0.0.1:5901",
+  "unit_tests": {
+    "run": 145,
+    "passed": 140,
+    "skipped": 5,
+    "failed": 0
+  },
+  "docs_build_passed": true,
+  "source_sha256": {
+    "robots/xgoduck/scripts/run_ros2_sim.sh": "1a03e27e3f52cc40e666e90b1526092bd68b2409056256521305e9943cf0b75f",
+    "robots/xgoduck/simulation/ros2/desktop.Dockerfile": "805627b89d6738b7d352b446614d91b1479c472ac539223c1dc17072bde6f4f0",
+    "robots/xgoduck/simulation/ros2/desktop.Dockerfile.dockerignore": "4f48823559fd1a267b22b8427abe18118fc15ce9617123deb973beb8c27c3674",
+    "robots/xgoduck/simulation/ros2/desktop_entrypoint.sh": "cb282331c2b51f1fa46ccafe72607124e686247ec3d9aae8a7d72b92337fcd77",
+    "ros2_ws/src/xgoduck/xgoduck_sim/xgoduck_sim/sim_node.py": "01b4ee634dc702dc55cd90776a058dfe715b0cca0d9b6077ab7d89df5a156927",
+    "ros2_ws/src/xgoduck/xgoduck_sim/launch/mujoco_sim.launch.py": "1064412e22e159fdf8379a1d7bc101bd7ab9e7f7e1daa897a1e8dc347566f64e",
+    "ros2_ws/src/xgoduck/xgoduck_sim/rviz/frames.rviz": "ddd80c7b60db45ab9c340fcf893896c953638ef7f7936ad1af7720c6b610dabc"
+  }
+}

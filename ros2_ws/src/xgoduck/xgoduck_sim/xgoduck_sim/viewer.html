@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGO Duck · ROS 2 simulation</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 system-ui,sans-serif; background:#111b23; color:#e2edf3 }
+  body { max-width:1160px; margin:32px auto; padding:0 20px }
+  h1 { margin-bottom:4px } p { color:#a8bfcd } code { color:#7fdcc6 }
+  main { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:24px }
+  img { width:100%; aspect-ratio:4/3; background:#26343f; border-radius:12px; object-fit:contain }
+  button { padding:8px 16px; margin:8px 4px 0 0; background:#243946; color:inherit; border:1px solid #65818f; border-radius:6px; cursor:pointer }
+  button[aria-pressed=true] { border-color:#7fdcc6; color:#7fdcc6 }
+  table { width:100%; font:13px/1.7 ui-monospace,monospace; border-collapse:collapse }
+  td:last-child { text-align:right } td { border-bottom:1px solid #2b3d48 }
+  #status { font-weight:600; color:#ffd68a } dl { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  dd { margin:0; text-align:right; font-variant-numeric:tabular-nums }
+  small { color:#a8bfcd } @media(max-width:760px) { main { grid-template-columns:1fr } }
+  canvas { width:100%; height:auto; background:#172630; border:1px solid #405865; border-radius:10px }
+  .frame-controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:10px 0 }
+  .frame-controls label { font-size:13px } pre { overflow:auto; font-size:12px; color:#adc5d2 }
+</style>
+<h1>XGO Duck <small>ROS 2 · Simulation</small></h1>
+<p>Publish velocity commands from your SSH terminal and observe the policy and physics.</p>
+<main>
+  <section>
+    <img id="camera" alt="Live rendered XGO Duck in MuJoCo">
+    <div aria-label="Camera angle">
+      <button data-view="follow" aria-pressed="true">Follow</button>
+      <button data-view="side" aria-pressed="false">Side</button>
+      <button data-view="front" aria-pressed="false">Front</button>
+      <button data-view="top" aria-pressed="false">Top</button>
+    </div>
+    <p id="status" role="status">Connecting to simulation…</p>
+    <small>Live MuJoCo camera. Travel commands: <code>/sim/xgoduck/cmd_vel</code> · Twist · forward up to 0.1 m/s, yaw up to ±0.3 rad/s.</small>
+    <h2>Odometry and frames</h2>
+    <canvas id="frames" width="800" height="360" aria-label="Top-down odometry trail and robot TF frames"></canvas>
+    <div class="frame-controls">
+      <label><input id="follow-frames" type="checkbox" checked> Follow robot</label>
+      <label><input id="frame-labels" type="checkbox"> Frame names</label>
+      <label>Zoom <input id="frame-zoom" type="range" min="200" max="1600" step="100" value="900"></label>
+      <button id="clear-trail">Clear trail</button>
+    </div>
+    <p id="odom-info">Waiting for odometry…</p>
+    <small>Top-down projection: X red, Y green, Z blue. Recent trail since this page opened.
+      Shows the odometry/TF snapshots published by the simulator, read over HTTP.
+      Data source: MuJoCo ground truth.</small>
+    <details><summary>Published TF tree</summary><pre id="tf-tree">Waiting for transforms…</pre></details>
+  </section>
+  <section>
+    <dl><dt>Simulation time</dt><dd id="simtime">—</dd>
+      <dt>Real-time factor</dt><dd id="factor">—</dd>
+      <dt>Body tilt</dt><dd id="tilt">—</dd>
+      <dt>Applied forward / yaw</dt><dd id="command">—</dd>
+      <dt>Command age (wall)</dt><dd id="command-age">—</dd>
+      <dt>Sim truth X / Y</dt><dd id="position">—</dd>
+      <dt>Measured planar speed</dt><dd id="speed">—</dd></dl>
+    <p><code>/sim/xgoduck/joint_states</code><br><code>sensor_msgs/msg/JointState</code></p>
+    <table><thead><tr><th scope="col">Joint</th><th scope="col">rad</th></tr></thead><tbody id="joints"></tbody></table>
+    <p><small>14 simulated output joints, including modeled backlash. The independent hardware beak is absent.</small></p>
+  </section>
+</main>
+<script>
+  const statusEl = document.querySelector('#status');
+  const camera = document.querySelector('#camera');
+  let currentImage;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const rows = new Map();
+  const trail = [];
+  const canvas = document.querySelector('#frames');
+  const ctx = canvas.getContext('2d');
+  function qmul(a,b) {
+    const [x,y,z,w] = a, [u,v,t,s] = b;
+    return [w*u+x*s+y*t-z*v, w*v-x*t+y*s+z*u, w*t+x*v-y*u+z*s, w*s-x*u-y*v-z*t];
+  }
+  function qrotate(q,v) {
+    const [x,y,z,w] = q, [a,b,c] = v;
+    return [(1-2*(y*y+z*z))*a+2*(x*y-z*w)*b+2*(x*z+y*w)*c,
+            2*(x*y+z*w)*a+(1-2*(x*x+z*z))*b+2*(y*z-x*w)*c,
+            2*(x*z-y*w)*a+2*(y*z+x*w)*b+(1-2*(x*x+y*y))*c];
+  }
+  function drawFrames(ros) {
+    const odom = ros.odometry;
+    if (trail.length && ros.stamp_ns < trail[trail.length-1].stamp) trail.length = 0;
+    if (!trail.length || ros.stamp_ns !== trail[trail.length-1].stamp) {
+      trail.push({stamp:ros.stamp_ns, position:odom.position_m});
+      if (trail.length > 1200) trail.shift();
+    }
+    const world = new Map([[odom.frame_id, {p:[0,0,0], q:[0,0,0,1]}]]);
+    let pending = [...ros.transforms];
+    while (pending.length) {
+      const unresolved = [];
+      for (const t of pending) {
+        const parent = world.get(t.parent);
+        if (!parent) { unresolved.push(t); continue; }
+        const offset = qrotate(parent.q, t.translation_m);
+        world.set(t.child, {p:parent.p.map((v,i) => v+offset[i]), q:qmul(parent.q,t.rotation_xyzw)});
+      }
+      if (unresolved.length === pending.length) throw new Error('Disconnected TF tree');
+      pending = unresolved;
+    }
+    const center = document.querySelector('#follow-frames').checked ? odom.position_m : [0,0,0];
+    const scale = Number(document.querySelector('#frame-zoom').value);
+    const point = p => [canvas.width/2+(p[0]-center[0])*scale, canvas.height/2-(p[1]-center[1])*scale];
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    function line(a,b,color,width=1) {
+      ctx.beginPath(); ctx.moveTo(...point(a)); ctx.lineTo(...point(b));
+      ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke();
+    }
+    const dx = canvas.width/(2*scale), dy = canvas.height/(2*scale);
+    for (let x=Math.floor((center[0]-dx)*10)/10; x<center[0]+dx; x+=.1)
+      line([x,center[1]-dy],[x,center[1]+dy],'#2a424f');
+    for (let y=Math.floor((center[1]-dy)*10)/10; y<center[1]+dy; y+=.1)
+      line([center[0]-dx,y],[center[0]+dx,y],'#2a424f');
+    ctx.beginPath(); trail.forEach((sample,i) => {
+      const p = point(sample.position); if (i) ctx.lineTo(...p); else ctx.moveTo(...p);
+    }); ctx.strokeStyle='#7fdcc6'; ctx.lineWidth=2; ctx.stroke();
+    function axes(frame, length) {
+      [[length,0,0],[0,length,0],[0,0,length]].forEach((vector,i) => {
+        const offset=qrotate(frame.q,vector), end=frame.p.map((v,j) => v+offset[j]);
+        line(frame.p,end,['#ff7770','#85d477','#7bafff'][i],2);
+      });
+    }
+    axes(world.get(odom.frame_id), .1);
+    axes(world.get(odom.child_frame_id), .07);
+    const names = document.querySelector('#frame-labels').checked;
+    ctx.font='11px ui-monospace,monospace';
+    for (const t of ros.transforms) {
+      const parent=world.get(t.parent), child=world.get(t.child);
+      if (t.parent !== odom.frame_id) line(parent.p,child.p,'#b3c8d2',2);
+      axes(child, .018);
+      const p=point(child.p); ctx.fillStyle='#e2edf3'; ctx.beginPath(); ctx.arc(...p,2,0,Math.PI*2); ctx.fill();
+      if (names) ctx.fillText(t.child.split('/').at(-1),p[0]+4,p[1]-4);
+    }
+    ctx.fillStyle='#b3c8d2'; ctx.fillText('Grid 0.1 m · world X → · world Y ↑',12,canvas.height-12);
+    document.querySelector('#odom-info').textContent = odom.frame_id + ' → ' + odom.child_frame_id +
+      ' · X ' + odom.position_m[0].toFixed(3) + ' m · Y ' + odom.position_m[1].toFixed(3) +
+      ' m · yaw ' + (odom.yaw_rad*180/Math.PI).toFixed(1) + '° · ' + ros.transforms.length + ' transforms';
+    document.querySelector('#tf-tree').textContent = ros.transforms.map(t => t.parent + ' → ' + t.child).join('\n');
+  }
+  document.querySelector('#clear-trail').addEventListener('click', () => { trail.length=0; });
+  async function refreshState() {
+    while (true) {
+      try {
+        const response = await fetch('/state.json', {signal:AbortSignal.timeout(2500)});
+        if (!response.ok) throw new Error('State unavailable');
+        const state = await response.json();
+        const fresh = state.age_s != null && state.age_s < 2 && state.frame_age_s != null && state.frame_age_s < 2;
+        const labels = {waiting:'Waiting for velocity commands · zero travel', settling:'Initial balance · zero travel', active:'Velocity command active', stopped:'Zero command received · balancing', timed_out:'Command expired · zero travel', invalid:'Command rejected · zero travel', fallen:'Robot fell · physics frozen · restart to retry'};
+        statusEl.textContent = !fresh ? 'Waiting for fresh simulation and camera data…' : state.fallen ? labels.fallen : labels[state.command?.state] || 'Connected';
+        if (fresh && state.command?.limited) statusEl.textContent += ' · speed limited';
+        statusEl.style.color = fresh && !state.fallen ? '#7fdcc6' : '#ffd68a';
+        if (state.time_s != null) {
+          document.querySelector('#simtime').textContent = state.time_s.toFixed(2) + ' s';
+          document.querySelector('#factor').textContent = state.realtime_factor.toFixed(2) + '×';
+          document.querySelector('#tilt').textContent = state.tilt_deg.toFixed(1) + '°';
+          document.querySelector('#position').textContent = state.root_xyz_m.slice(0,2).map(v => v.toFixed(3)).join(' / ') + ' m';
+          document.querySelector('#speed').textContent = state.planar_speed_m_s.toFixed(3) + ' m/s';
+          if (state.command) {
+            document.querySelector('#command').textContent = state.command.applied[0].toFixed(2) + ' m/s / ' + state.command.applied[2].toFixed(2) + ' rad/s';
+            document.querySelector('#command-age').textContent = state.command.age_wall_s == null ? 'No command' : state.command.age_wall_s.toFixed(2) + ' s';
+          }
+          state.names.forEach((name, i) => {
+            if (!rows.has(name)) {
+              const row = document.querySelector('#joints').insertRow();
+              row.insertCell().textContent = name;
+              rows.set(name, row.insertCell());
+            }
+            rows.get(name).textContent = state.positions_rad[i].toFixed(3);
+          });
+          if (state.ros) drawFrames(state.ros);
+        }
+      } catch (error) { statusEl.textContent = 'Disconnected · check the SSH tunnel and simulation terminal'; statusEl.style.color = '#ffd68a'; }
+      await wait(250);
+    }
+  }
+  async function refreshImage() {
+    while (true) {
+      try {
+        const response = await fetch('/frame.jpg', {signal:AbortSignal.timeout(2500)});
+        if (!response.ok) throw new Error('Camera unavailable');
+        const nextImage = URL.createObjectURL(await response.blob());
+        await new Promise((resolve, reject) => { camera.onload = resolve; camera.onerror = reject; camera.src = nextImage; });
+        if (currentImage) URL.revokeObjectURL(currentImage);
+        currentImage = nextImage;
+      } catch (error) { /* State polling reports a lost connection. */ }
+      await wait(100);
+    }
+  }
+  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', async () => {
+    try {
+      const response = await fetch('/camera', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({view:button.dataset.view}), signal:AbortSignal.timeout(2500)});
+      if (!response.ok) throw new Error('Camera change failed');
+      document.querySelectorAll('[data-view]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    } catch (error) { statusEl.textContent = 'Camera change failed · check connection'; }
+  }));
+  refreshState(); refreshImage();
+</script>
+</html>

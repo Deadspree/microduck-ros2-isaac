@@ -1,0 +1,13 @@
+**
+!robots/
+!robots/xgoduck/
+!robots/xgoduck/simulation/
+!robots/xgoduck/simulation/ros2/
+!robots/xgoduck/simulation/ros2/entrypoint.sh
+!ros2_ws/
+!ros2_ws/src/
+!ros2_ws/src/xgoduck/
+!ros2_ws/src/xgoduck/xgoduck_sim/
+!ros2_ws/src/xgoduck/xgoduck_sim/**
+**/__pycache__/
+**/*.pyc

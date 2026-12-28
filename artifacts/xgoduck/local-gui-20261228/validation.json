@@ -1,0 +1,24 @@
+{
+  "validated_at_utc": "2026-12-28T05:02:03.771073+00:00",
+  "display": ":0",
+  "session": "Wayland/XWayland",
+  "qt_platform": "xcb",
+  "opengl_version": "4.5",
+  "local_rviz_fps": 30,
+  "odometry_publishers": 1,
+  "odometry_subscribers": 1,
+  "published_ports": {},
+  "vnc_process_running": false,
+  "virtual_x_server_running": false,
+  "http_enabled": false,
+  "authority_directory_mode": "0700",
+  "authority_file_mode": "0600",
+  "shell_syntax_passed": true,
+  "docs_build_passed": true,
+  "source_sha256": {
+    "robots/xgoduck/scripts/run_ros2_sim.sh": "21f67b7bd1cabd71de02fb098789bd181f87d302c01c70160028f1dbd7d4e8a7",
+    "robots/xgoduck/simulation/ros2/local_entrypoint.sh": "4cf5aff2f2341da6d9181c37dbfe51d3ca54e7c5529af35a5a9ebb8ee56032a0",
+    "robots/xgoduck/simulation/ros2/launch_rviz.sh": "13664e11bac527ea7588e02e04f908cc20f69562c1f7ce481aed06d56cf94a90",
+    "ros2_ws/src/xgoduck/xgoduck_sim/rviz/frames.rviz": "29d97dfe6ea91228961047bb9933fbff6b66ddc610f1885e2f02c0b46fc1f46e"
+  }
+}

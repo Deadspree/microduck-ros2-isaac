@@ -11,6 +11,9 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-For XGO alone, use `colcon build --symlink-install --packages-select xgoduck_bridge`.
-The XGO package talks to the physical vendor runtime; the MicroDuck bridge talks
-to the Isaac playground. See each package's README before sending commands.
+For the physical XGO bridge alone, use
+`colcon build --symlink-install --packages-select xgoduck_bridge`.
+The `xgoduck_bridge` package talks to the physical vendor runtime; `xgoduck_sim`
+runs the XGO CPU simulation; the MicroDuck bridge talks to the Isaac playground.
+See each package's README before sending commands. For SSH development without
+host ROS, follow the [container-based simulation lesson](../docs/xgoduck/ros_learn/ros2-milestone1.md).
